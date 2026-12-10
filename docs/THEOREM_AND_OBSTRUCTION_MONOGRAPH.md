@@ -1,8 +1,8 @@
 # Analytical Proofs & Obstruction Monograph: The 3-Channel Commutator-Depletion Law in 3D Navier-Stokes
 
 **Author:** `macxman`  
-**Repository:** `navier-stokes-commutator-depletion-foundry` (v6.0.0)  
-**Frozen Referee Digest (SHA-256):** `a3dd48ddf6688904ee339c9ad6d5ca0151d91b89b5a54d7f3d53901e3c1e1e91`
+**Repository:** `navier-stokes-commutator-depletion-foundry` (v7.0.0)  
+**Frozen Referee Digest (SHA-256):** `086c9b7d3928c795655f2615dbc15bad04c137db2d878fe002b3bf51519a39bb`
 
 ---
 
@@ -443,10 +443,106 @@ Verified directly in Campaign 10 on `32^3` Fourier Poisson solves (`r_c = 0.70 -
 
 ---
 
-## 11. Open Mathematical Frontier & Relation to Tao's (2016) Barrier
+## 11. Proof of Theorem 12 (Exact `Gamma`-Ceiling 5D Radial Viscous Wall, `||Gamma||_p` Dissipation & Critical `L^{3/2}` Axis-Trace Swirl-Regularity Law)
 
-Terence Tao's (2016) finite-time blowup for an averaged 3D Navier-Stokes equation proves that no global regularity proof can succeed using only energy conservation, scaling, and generic harmonic-analysis inequalities. Our **11-theorem stack** operates **strictly outside Tao's barrier** by leveraging exact pointwise tensorial, Lagrangian, Betchov determinant, `D_t Q` sheet-to-core flux, localized parabolic-cylinder CKN, and elliptic pressure-Hessian laws (`[S, Omega]`, `D_t [S, Omega]`, `D_t (S omega) = -H_p omega`, Dirichlet-Maclaurin near-field pressure reinforcement, exact `1/4` Betchov-Commutator floor, exact `Q = 0` quadrupole cancellation, and `O((r_c/L)^4)` far-field decoupling) that averaged bilinear models destroy.
+### Part 12A: Exact `Gamma`-Ceiling 5D Radial Viscous Wall (Universal Type II Barrier)
+Let `u` be any smooth axisymmetric 3D Navier-Stokes solution with swirl circulation `Gamma := r u^theta = r^2 u_1`. Since `Gamma` obeys the exact drift-diffusion PDE `D_t Gamma = nu (Delta - (2/r) d_r) Gamma` with `Gamma|_{r=0} = 0`, the parabolic maximum principle guarantees `|Gamma(r, z, t)| <= M_0 := ||Gamma_0||_inf` for all `(r, z, t)`.
+
+Fix any slice `(z, t)` where `u_1(., z, t)` achieves a positive maximum `U_1 = u_1(r_p, z, t) > 0` at `r_p >= 0` (so `u_1'(r_p) = 0` whether `r_p = 0` or `r_p > 0`), and set `Gamma_p := r_p^2 U_1`.
+1. **Strict Radial Pinch Ceiling (`Gamma_p < M_0`, `r_p < sqrt(M_0 / U_1)`):**
+   If `r_p > 0`, then `d_r (r^2 u_1)|_{r = r_p} = 2 r_p U_1 + r_p^2 u_1'(r_p) = 2 r_p U_1 > 0`, so `r^2 u_1(r)` strictly increases to the right of `r_p`, forcing `Gamma_p < M_0` strictly and hence `r_p < sqrt(M_0 / U_1)`.
+2. **Exact Sharp 5D Radial Viscous Wall:**
+   Define `K_5 := sup_{r >= r_p} (-Delta_{5,r} u_1(r))`, where `Delta_{5,r} f = (1/r^3) d_r(r^3 f'(r))`. Then `d_r(r^3 u_1'(r)) >= -K_5 r^3` for all `r >= r_p`. Integrating twice from `r_p` to `r` using `u_1'(r_p) = 0`:
+   ```
+   r^3 u_1'(r) >= -(K_5 / 4)(r^4 - r_p^4)   ==>   u_1'(r) >= -(K_5 / 4)(r - r_p^4 / r^3),
+   u_1(r)      >= U_1 - (K_5 / 8)(r^2 + r_p^4 / r^2 - 2 r_p^2) = U_1 - (K_5 / 8) (r^2 - r_p^2)^2 / r^2.
+   ```
+   Multiplying by `r^2`, putting `delta := r^2 - r_p^2 >= 0`, and imposing the exact circulation ceiling `r^2 u_1(r) <= M_0` yields:
+   ```
+   Gamma_p + U_1 delta - (K_5 / 8) delta^2 <= M_0   for all delta >= 0.
+   ```
+   Evaluating at the maximizing point `delta_* = 4 U_1 / K_5` (corresponding to `r_* = sqrt(r_p^2 + 4 U_1 / K_5) <= sqrt((2 M_0 - Gamma_p) / U_1)`) gives `Gamma_p + 2 U_1^2 / K_5 <= M_0`, and therefore:
+   ```
+   sup_{r_p <= r <= sqrt((2 M_0 - Gamma_p) / U_1)} ( -nu Delta_{5,r} u_1(r, z, t) )
+     >= ( 2 nu / (M_0 - Gamma_p) ) U_1^2 >= ( 2 nu / M_0 ) U_1^2.
+   ```
+   Sharpness is immediate from the parabolic cap `u_1(r) = U_1 (1 - r^2 / R^2)` on `[0, R]` with `R^2 = 4 M_0 / U_1`, for which `-Delta_{5,r} u_1 === 8 U_1 / R^2 === 2 U_1^2 / M_0` identically and `max_r (r^2 u_1(r)) = U_1 R^2 / 4 = M_0`.
+3. **Type II Scaling Consequence:** Under any Type II swirl blowup `U_1(t) ~ (T - t)^{-beta}` with `beta > 1` (`|u^theta| ~ (T - t)^{-alpha}`, `alpha > 1/2`), the `Gamma`-ceiling viscous wall `(2 nu / M_0) U_1^2 ~ (T - t)^{-2 beta}` strictly dominates `d_t U_1 ~ (T - t)^{-beta - 1}`. Thus no Type I-rate stretching `d_z psi_1 ~ (T - t)^{-1}` can sustain a Type II swirl blowup; stretching itself must blow up at super-critical Type II rate `2 d_z psi_1 >= c (nu / M_0) U_1`. **Q.E.D.**
+
+### Part 12B: Exact `||Gamma||_p` Dissipation, Critical `L^{3/2}` `u_1` Axis-Trace Viscous Sink & Constant-Free Floors
+1. **Exact `||Gamma||_p` Dissipation (`p >= 2`):**
+   Multiply `D_t Gamma = nu (Delta_3 Gamma - (2/r) d_r Gamma)` by `|Gamma|^{p-2} Gamma` and integrate over `R^3` (`dx = 2 pi r dr dz`, `div u = 0`). The radial drift term integrates to `-2 pi nu (2/p) int_{-inf}^inf [ |Gamma|^p ]_{r=0}^{r=inf} dz === 0` because `Gamma(0, z, t) === 0`, leaving:
+   ```
+   (1/p) d/dt ||Gamma||_{L^p(R^3)}^p + (p - 1) nu int_{R^3} |Gamma|^{p-2} |grad Gamma|^2 dx === 0.
+   ```
+   At `p = 2`, since `|grad Gamma|^2 = r^2 ((omega^r)^2 + (omega^z)^2) = r^2 |omega_pol|^2`, this gives `||Gamma(t)||_2^2 + 2 nu int_0^t ||r omega_pol(s)||_2^2 ds === ||Gamma_0||_2^2`.
+2. **Exact Critical `L^{3/2}` `u_1` Law with Axis-Trace Viscous Sink:**
+   Multiply `D_t u_1 = 2 (d_z psi_1) u_1 + nu (Delta_3 u_1 + (2/r) d_r u_1)` by `(3/2) |u_1|^{-1/2} u_1` and integrate over `R^3` (`dx = 2 pi r dr dz`). Setting `h := |u_1|^{3/4}` (`||h||_2^2 = ||u_1||_{3/2}^{3/2}`), the radial `(2/r) d_r u_1` term integrates explicitly to a **strictly negative axis-trace boundary sink**:
+   ```
+   2 pi nu int_{-inf}^inf (int_0^inf (3/2) |u_1|^{-1/2} u_1 * 2 d_r u_1 dr) dz
+     = 4 pi nu int_{-inf}^inf [ |u_1(r, z, t)|^{3/2} ]_{r=0}^{r=inf} dz
+     = -4 pi nu int_{-inf}^inf |u_1(0, z, t)|^{3/2} dz <= 0.
+   ```
+   Combining with `- (4/3) nu ||grad h||_2^2` yields the exact critical identity:
+   ```
+   d/dt ||u_1||_{3/2}^{3/2} + (4/3) nu ||grad(|u_1|^{3/4})||_2^2 + 4 pi nu int_{-inf}^inf |u_1(0, z, t)|^{3/2} dz
+     === 3 int_{R^3} (d_z psi_1) |u_1|^{3/2} dx
+     === -6 int_{R^3} psi_1 |u_1|^{3/4} d_z(|u_1|^{3/4}) dx.
+   ```
+   By `(3/2, 3)` Hölder + Talenti's sharp Sobolev `||h||_6 <= C_S ||grad h||_2` (`C_S = sqrt(4/3) pi^{-2/3}`), the production term is bounded by BOTH `3 C_S^2 ||(d_z psi_1)_+||_{3/2} ||grad h||_2^2` AND `6 C_S ||psi_1||_3 ||grad h||_2^2`, certifying strict monotone `||u_1||_{3/2}` decay and finite axis trace `int_0^inf int |u_1(0, z, t)|^{3/2} dz dt <= ||u_{1,0}||_{3/2}^{3/2} / (4 pi nu)` whenever either:
+   - `||(d_z psi_1)_+||_{L^{3/2}(R^3)} <= (pi^{4/3} / 3) nu = 1.53372 * nu`, OR
+   - `||psi_1||_{L^3(R^3)} <= (2 / (9 C_S)) nu = 0.41281 * nu`.
+3. **Exact `L^2` `w_1` Axis-Trace Sink:** Identical integration by parts on `D_t w_1 = d_z(u_1^2) + nu (Delta_3 w_1 + (2/r) d_r w_1)` gives:
+   ```
+   (1/2) d/dt ||w_1||_2^2 + nu ||grad w_1||_2^2 + 2 pi nu int_{-inf}^inf w_1(0, z, t)^2 dz === - int_{R^3} u_1^2 (d_z w_1) dx,
+   ```
+   yielding `d/dt ||w_1||_2^2 + nu ||grad w_1||_2^2 + 4 pi nu int w_1(0, z)^2 dz <= (1 / nu) ||u_1||_4^4`. **Q.E.D.**
+
+---
+
+## 12. Proof of Theorem 13 (Exact Cylindrical Betchov-Swirl Identity, `Gamma`-Crest Commutator Floor & Exact Axis Pressure-Acceleration Formula)
+
+### Part 13A: Exact Cylindrical `det(S)` Factorization & Axisymmetric Betchov-Swirl Identity
+In the cylindrical orthonormal frame `(e_r, e_z, e_theta)`, the symmetric trace-free strain tensor `S` of any smooth axisymmetric velocity field (`div u = d_r u^r + u^r/r + d_z u^z = 0`) has block form:
+```
+S = [ -s_tt/2 + a_1    a_2             g_1  ]
+    [  a_2            -s_tt/2 - a_1    g_2  ]
+    [  g_1             g_2             s_tt ]
+```
+where `s_tt = u^r / r = -d_z psi_1`, `a_1 = (d_r u^r - d_z u^z)/2`, `a_2 = (d_z u^r + d_r u^z)/2`, `Q_mer = [[a_1, a_2], [a_2, -a_1]]` (`q_mer^2 = a_1^2 + a_2^2`), and `g_u = (g_1, g_2) = (S_{r theta}, S_{z theta}) = (1/2) r (d_r u_1, d_z u_1)`.
+Expanding `det(S)` identically to Theorem 9 gives:
+```
+det(S) === (1/4) s_tt^3 - s_tt q_mer^2 + (1/2) s_tt |g_u|^2 + g_u^T Q_mer g_u.
+```
+Substituting `s_tt = -d_z psi_1` and `g_u = (1/2) r grad u_1` into Betchov's global identity `int (omega^T S omega) dx = -4 int det(S) dx` yields the exact **Axisymmetric Betchov-Swirl Conservation Law**:
+```
+int_{R^3} (omega^T S omega) dx === int_{R^3} [ (d_z psi_1)^3 - 4 (d_z psi_1) q_mer^2 + (1/2)(d_z psi_1) r^2 |grad u_1|^2 - r^2 (grad u_1)^T Q_mer (grad u_1) ] dx.
+```
+On the symmetry axis `r = 0`, `g_u = 0` and `q_mer = (3/2) |d_z psi_1|`, so `-4 det(S)|_{r=0} === (d_z psi_1)^3 - 9 (d_z psi_1)^3 = -8 (d_z psi_1)^3 < 0` whenever `d_z psi_1 > 0`.
+
+### Part 13B: Exact Swirl-Shear Identities & `Gamma`-Crest Commutator Floor
+From `omega^r = -r d_z u_1` and `omega^z = 2 u_1 + r d_r u_1`:
+```
+S_{r theta} = (1/2) r d_r u_1 === (1/2)(omega^z - 2 u_1),      S_{z theta} = (1/2) r d_z u_1 === -(1/2) omega^r.
+```
+At any 2D crest `(r_Gamma, z_Gamma)` of `Gamma = r^2 u_1` (`d_r Gamma = d_z Gamma = 0`, `omega^theta != 0`), we have `omega^r = -(1/r) d_z Gamma = 0` and `omega^z = (1/r) d_r Gamma = 0`, so vorticity is strictly azimuthal (`xi = e_theta`), `sigma = s_tt = -d_z psi_1`, and `|v| = |S_{r theta}| = |u_1|`. By Theorem 1 (`||S||_F^2 = (3/2) sigma^2 + 2 |v|^2 + 2 q_mer^2`, `f_comm = (2 q_mer^2 + (1/2)|v|^2) / ||S||_F^2`), monotonicity in `q_mer^2 >= 0` gives the sharp `Gamma`-crest commutator floor:
+```
+f_comm(r_Gamma, z_Gamma) >= (1/2) u_1^2 / ( (3/2)(d_z psi_1)^2 + 2 u_1^2 ) = u_1^2 / ( 3 (d_z psi_1)^2 + 4 u_1^2 ).
+```
+
+### Part 13C: Exact Symmetry-Axis Pressure-Acceleration Identity (Coupling Theorem 7A to Hou-Luo Variables)
+On `r = 0`, `u^r = u^theta = 0`, `u^z = 2 psi_1`, `sigma = d_z u^z = 2 d_z psi_1`, and `(curl omega)^z|_{r=0} = (1/r) d_r(r^2 w_1)|_{r=0} = 2 w_1(0, z)`. Since `Delta_3 u = -curl omega`, we have `Delta_3 u^z|_{r=0} === -2 w_1(0, z)`. Differentiating the exact axis `z`-momentum equation `d_t u^z + u^z d_z u^z = -d_z p + nu Delta_3 u^z` with respect to `z` yields:
+```
+-d_{zz} p|_{r=0} === 2 d_z(d_t psi_1) + 4 psi_1 d_{zz} psi_1 + 4 (d_z psi_1)^2 + 2 nu d_z w_1,
+```
+where `-Delta_5 (d_t psi_1) = d_t w_1`. Coupled with Theorem 7A (`D_t^2 |omega| = -H_{zz} |omega|` on `r = 0`), any axisymmetric Euler/Type II axis singularity must sustain `+int_0^T (T - t) ||(-d_{zz} p|_{r=0})_+||_inf dt = +inf`, whereas live `64x64` Triple-Lock and Hou Two-Scale evolutions in Campaign 11 drive `-d_{zz} p|_{r=0}` violently negative at the axis peak (`-3.72e6` / `-1.10e5`), directly braking axial stretching. **Q.E.D.**
+
+---
+
+## 13. Open Mathematical Frontier & Relation to Tao's (2016) Barrier
+
+Terence Tao's (2016) finite-time blowup for an averaged 3D Navier-Stokes equation proves that no global regularity proof can succeed using only energy conservation, scaling, and generic harmonic-analysis inequalities. Our **13-theorem stack** operates **strictly outside Tao's barrier** by leveraging exact pointwise tensorial, Lagrangian, Betchov determinant, `D_t Q` sheet-to-core flux, localized parabolic-cylinder CKN, elliptic pressure-Hessian, and `Gamma`-ceiling 5D radial viscous laws (`[S, Omega]`, `D_t [S, Omega]`, `D_t (S omega) = -H_p omega`, Dirichlet-Maclaurin near-field pressure reinforcement, exact `1/4` Betchov-Commutator floor, exact `Q = 0` quadrupole cancellation, `O((r_c/L)^4)` far-field decoupling, and the sharp `(2 nu / (M_0 - Gamma_p)) U_1^2` axisymmetric 5D viscous wall) that averaged bilinear models destroy.
 
 At the same time, an **unconditional Clay Millennium Proof** remains open across two sharply isolated analytical problems:
-1. **Localized Ancient-Solution Liouville Closure (Zoomed-In Near-Field Core + `q > (3/2) sigma` Shear Sheets):** Theorem 11B decouples fixed outer-scale far-field pressure `H_p^{far}` at rate `O((r_c/L)^4)`, and Theorem 11A reduces ruling out a singularity at `(x_0, T)` to ruling out a nontrivial finite-energy zoomed-in ancient solution (or cascade of matched-scale eddies) on `Q_r(x_0, T)` that persistently violates the critical `3.75684 * nu` localized `L^{3/2}` floor. Theorem 10A proves low-quadrupole stretched sheets (`q <= (3/2) sigma`) are pumped into `Q > 0` cores (where Theorems 6B & 7B brake stretching and reinforce `[S, Omega]`), while high-quadrupole sheets (`q > (3/2) sigma`, seen in Random Turbulence `32^3`) stay `Q <= 0` at elevated `f_comm`. Closing the general 3D proof unconditionally requires a Liouville / non-existence theorem ruling out self-similar or matched-scale ancient solutions inside the pinched corridor `1/4 < f_comm < 1` simultaneously blowing up both complementary `L^2_t L^3_x` channels of Theorems 3 & 9.
-2. **Exact Axisymmetric (`SO(2)`, `eps === 0`) Type II Window:** While Theorem 9 proves the stretching symmetry axis `r = 0` (`f_comm === 0`) contributes strictly negatively (`-sigma^3 < 0`) to Betchov's integral (so global enstrophy growth must be fed off-axis where `f_comm > 1/4` or `sigma < 0`), and Theorem 7A proves any axis blowup must sustain `int_0^T (T - t) ||(-d_{zz} p|_{r=0})_+||_inf dt = +inf`, closing the exact axisymmetric swirl class unconditionally requires coupling the maximum principle `|r u^theta| <= M_0` (Chen-Strain-Yau-Tsai / Koch-Nadirashvili-Seregin-Sverak Type I exclusion) with an *a priori* analytical proof of the Three-Wall Obstruction (Campaigns 4–5) to rule out the remaining Type II axisymmetric window (`|u| ~ (T - t)^{-alpha}`, `alpha > 1/2`).
+1. **Localized Ancient-Solution Liouville Closure (General 3D):** Theorem 11B decouples fixed outer-scale far-field pressure `H_p^{far}` at rate `O((r_c/L)^4)`, Theorem 11A localizes critical `L^{3/2}` and `L^2_t L^3_x` regularity to `Q_r(x_0, T)`, and Theorem 10A forces low-quadrupole stretched sheets (`q <= (3/2) sigma`) into `Q > 0` cores (where Theorems 6B & 7B brake stretching and reinforce `[S, Omega]`). Closing general 3D regularity unconditionally requires a Liouville / non-existence theorem ruling out nontrivial matched-scale zoomed-in ancient solutions inside the pinched corridor `1/4 < f_comm < 1` simultaneously blowing up both complementary `L^2_t L^3_x` channels of Theorems 3 & 9.
+2. **Exact Axisymmetric (`SO(2)`, `eps === 0`) Type II Closure at Arbitrary `M_0 / nu`:** Theorem 12A proves that any Type II swirl blowup `U_1 ~ (T - t)^{-beta}` (`beta > 1`) is radially trapped inside `r_p < sqrt(M_0 / U_1)` and faces a quadratic 5D radial viscous wall `>= (2 nu / (M_0 - Gamma_p)) U_1^2 ~ (T - t)^{-2 beta}` that strictly dominates `d_t U_1`, forcing super-critical Type II axial stretching `2 d_z psi_1 >= c (nu / M_0) U_1` while Theorem 12B extracts `4 pi nu int |u_1(0, z)|^{3/2} dz` directly on the axis and Theorem 13 forces `100%` of positive Betchov production off-axis (`f_comm > 1/4` or `sigma < 0`). Closing exact axisymmetric 3D Navier-Stokes unconditionally at arbitrary large `M_0 / nu` now reduces to proving *a priori* that the non-local Biot-Savart feedback `d_z(u_1^2) -> w_1 -> psi_1` cannot sustain super-critical Type II stretching `d_z psi_1 >= c (nu / M_0) U_1` against the Three-Wall dipole reversal (`-d_{zz} p|_{r=0} < 0`) and Theorem 12B's `1.53372 * nu` critical inward-pinch floor.

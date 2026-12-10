@@ -1,7 +1,7 @@
 {
   "name": "navier-stokes-commutator-depletion-foundry",
-  "version": "6.0.0",
-  "description": "Zero-dependency deterministic mathematical & numerical foundry certifying Theorems 1-11 (Exact 3-Channel Commutator-Depletion Law, Critical L^2_t L^3_x & L^{3/2} Regularity Floors, Master [S, Omega] Evolution PDE, 4-Mode Vortex-Core Source, 1/7 Riccati Vise, Dual Ellipsoidal Pressure Action, Exact Betchov-Commutator 1/4 Floor, Exact D_t Q Sheet-to-Core Transition Law, Localized Parabolic-Cylinder Q_r Commutator-CKN & O((r_c/L)^4) Far-Field Pressure Decoupling) and the Three-Wall Axisymmetric Obstruction Chain.",
+  "version": "7.0.0",
+  "description": "Zero-dependency deterministic mathematical & numerical foundry certifying Theorems 1-13 (Exact 3-Channel Commutator-Depletion Law, Critical L^2_t L^3_x & L^{3/2} Regularity Floors, Master [S, Omega] Evolution PDE, 4-Mode Vortex-Core Source, 1/7 Riccati Vise, Dual Ellipsoidal Pressure Action, Exact Betchov-Commutator 1/4 Floor, Exact D_t Q Sheet-to-Core Transition Law, Localized Parabolic-Cylinder Q_r Commutator-CKN, O((r_c/L)^4) Far-Field Pressure Decoupling, Exact Gamma-Ceiling 5D Viscous Wall, Critical L^{3/2} Axis-Trace Sink & Cylindrical Betchov-Swirl Type II Barrier) and the Three-Wall Axisymmetric Obstruction Chain.",
   "type": "module",
   "author": "macxman",
   "license": "MIT",
@@ -24,7 +24,8 @@
     "campaign7": "node src/campaign7_theorem6_full_spectrum_elliptic_pressure.mjs",
     "campaign8": "node src/campaign8_theorems78_riccati_vise_dual_pressure_L32.mjs",
     "campaign9": "node src/campaign9_theorem9_betchov_quarter_floor.mjs",
-    "campaign10": "node src/campaign10_theorems1011_DtQ_flux_localized_CKN.mjs"
+    "campaign10": "node src/campaign10_theorems1011_DtQ_flux_localized_CKN.mjs",
+    "campaign11": "node src/campaign11_theorems1213_axisymmetric_typeII_barrier.mjs"
   },
   "keywords": [
     "navier-stokes",

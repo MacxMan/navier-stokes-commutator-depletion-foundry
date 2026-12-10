@@ -1,10 +1,10 @@
 {
   "foundry": "navier-stokes-commutator-depletion-foundry",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "author": "macxman",
   "overallStatus": "ALL_VERIFIED",
-  "verifiedCount": 10,
-  "totalCampaigns": 10,
+  "verifiedCount": 11,
+  "totalCampaigns": 11,
   "campaigns": [
     {
       "campaign": "CAMPAIGN_1_EXACT_3CHANNEL_LAW",
@@ -609,9 +609,83 @@
         "exactTheoreticalExponent": 4,
         "decouplingScalingVerified": true
       }
+    },
+    {
+      "campaign": "CAMPAIGN_11_THEOREMS1213_AXISYMMETRIC_TYPEII_BARRIER",
+      "status": "VERIFIED",
+      "theorem12A": {
+        "numProfiles": 2000,
+        "onAxisCount": 1284,
+        "offAxisCount": 716,
+        "exactCapSharpnessRelErr": 1.819e-16,
+        "maxPinchRatio": 0.957151,
+        "minWallRatioObserved": 1.003258,
+        "violations": 0
+      },
+      "theorem12B_CriticalBasin": {
+        "nu": 0.05,
+        "t0_dzPsiPos_L32": 0.0076,
+        "exactFloorPinch_15337nu": 0.07669,
+        "t0_psi1_L3": 0.00203,
+        "exactFloorPsi1_04128nu": 0.02064,
+        "belowBothExactFloors": true,
+        "r3TalentiRatio": 0.5792,
+        "t0_axisTraceSinkSharePct": 59.3,
+        "t0_normU1_L32": 1.28826,
+        "tEnd_normU1_L32": 1.16805,
+        "t0_normGamma_L2": 0.05971,
+        "tEnd_normGamma_L2": 0.05674,
+        "strictMonotoneU1Decay": true,
+        "strictMonotoneGammaDecay": true
+      },
+      "theorem13AB_Algebra": {
+        "samples": 50000,
+        "maxCylindricalDetRelErr": 5.884e-15,
+        "maxShearIdentityErr": 4.997e-17,
+        "minGammaCrestCommOverFloorRatio": 1.000021,
+        "crestViolations": 0
+      },
+      "theorem13C_LiveTypeII": [
+        {
+          "label": "TRIPLE_LOCK_TYPE_II_AUDIT",
+          "M0_init": 0.8435,
+          "Re_swirl_M0OverNu": 168709,
+          "finalMaxGamma": 0.5951,
+          "gammaMaxViolations": 0,
+          "peakU1": 2438.7,
+          "finalU1": 781.1,
+          "maxPinchCeilingRatio": 0.8734,
+          "minWall12A_UniversalRatio": 1.9734,
+          "peakWall12A_UniversalRatio": 4.0971,
+          "peakAxisTraceSink": 1.737,
+          "axisNegDzzP_minBrakeAtPeak": -3720000,
+          "axisNegDzzP_maxAccelAtPeak": 314400,
+          "finalAxisNegDzzP_atPeak": -99430,
+          "finalPosBetchovOffAxisOrNegStretchPct": 100,
+          "axisBetchovViolations": 0
+        },
+        {
+          "label": "HOU_TWO_SCALE_TYPE_II_AUDIT",
+          "M0_init": 1.3595,
+          "Re_swirl_M0OverNu": 271907.7,
+          "finalMaxGamma": 1.3268,
+          "gammaMaxViolations": 0,
+          "peakU1": 2954.7,
+          "finalU1": 2954.7,
+          "maxPinchCeilingRatio": 0.8869,
+          "minWall12A_UniversalRatio": 2.419,
+          "peakWall12A_UniversalRatio": 2.419,
+          "peakAxisTraceSink": 0.0574,
+          "axisNegDzzP_minBrakeAtPeak": -110100,
+          "axisNegDzzP_maxAccelAtPeak": 1022000,
+          "finalAxisNegDzzP_atPeak": -110100,
+          "finalPosBetchovOffAxisOrNegStretchPct": 100,
+          "axisBetchovViolations": 0
+        }
+      ]
     }
   ],
-  "refereeDigest16": "a3dd48ddf6688904",
-  "fullSha256": "a3dd48ddf6688904ee339c9ad6d5ca0151d91b89b5a54d7f3d53901e3c1e1e91",
-  "elapsedMs": 207782
+  "refereeDigest16": "086c9b7d3928c795",
+  "fullSha256": "086c9b7d3928c795655f2615dbc15bad04c137db2d878fe002b3bf51519a39bb",
+  "elapsedMs": 242048
 }

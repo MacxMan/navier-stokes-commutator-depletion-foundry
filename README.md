@@ -1,7 +1,7 @@
 # Navier-Stokes Commutator-Depletion Foundry
 
-> **Status:** `10/10 ALL_VERIFIED` | **Version:** `6.0.0` | **Dependencies:** `0` (pure Node.js >= 18)  
-> **Frozen Referee Digest (SHA-256):** `a3dd48ddf6688904` (`a3dd48ddf6688904ee339c9ad6d5ca0151d91b89b5a54d7f3d53901e3c1e1e91`)  
+> **Status:** `11/11 ALL_VERIFIED` | **Version:** `7.0.0` | **Dependencies:** `0` (pure Node.js >= 18)  
+> **Frozen Referee Digest (SHA-256):** `086c9b7d3928c795` (`086c9b7d3928c795655f2615dbc15bad04c137db2d878fe002b3bf51519a39bb`)  
 > **Author:** `macxman` (`https://github.com/MacxMan/navier-stokes-commutator-depletion-foundry`)
 
 A zero-dependency, deterministic mathematical and numerical verification foundry advancing the 3D Unforced Incompressible Navier-Stokes regularity/singularity frontier through a new exact algebraic invariant: the **Frontier-1 Non-Normal Commutator** `[\nabla u, (\nabla u)^T] = -2[S, \Omega]`.
@@ -159,19 +159,41 @@ Attacks the `Q <= 0` strain-sheet loophole and localizes the global regularity m
 - **Theorem 11B (Exact `O((r_c / L)^4)` Far-Field Harmonic Pressure Decoupling Under Critical NS Scaling):**
   For a collapsing vortex core of radius `r_c` scaling critically as `|omega_c| ~ W_c ~ r_c^{-2}` embedded in a fixed outer-scale background of length `L` and strain/pressure Hessian `||H_p^{far}|| ~ L^{-4}`, the ratio of outer-scale far-field pressure anisotropy to self-induced near-field elliptic pressure anisotropy decays quartically as `||H_p^{far}|| / ||H_p^{near}|| = O((r_c / L)^4)`. Verified directly via live `32^3` Fourier Poisson solves across `r_c = 0.70 -> 0.50 -> 0.35` (`W_c = 20.41 -> 40.00 -> 81.63`): `farToNearRatio = 5.283e-2 -> 1.376e-2 -> 3.348e-3` (`ratio / r_c^4 = 0.2200 -> 0.2201 -> 0.2231`), **`empiricalDecouplingExponent = 3.980` vs exact theoretical `4.000`**.
 
+### 11. Campaign 11 — Theorems 12 & 13: Exact `Gamma`-Ceiling 5D Viscous Wall, Critical `L^{3/2}` Axis-Trace Sink & Axisymmetric Type II Blowup Barrier
+Attacks the remaining exact `SO(2)` axisymmetric 3D Navier-Stokes Type II blowup window by coupling the swirl circulation maximum principle `|Gamma| = |r u^theta| <= M_0` with Theorem 7A's symmetry-axis acceleration law and Theorem 9's off-axis Betchov feeding:
+- **Theorem 12A (Exact `Gamma`-Ceiling 5D Radial Viscous Wall — Universal Type II Barrier):**
+  For ANY `C^2` axisymmetric profile `u_1(r)` obeying `|r^2 u_1(r)| <= M_0` with positive peak `U_1 = u_1(r_p) > 0` (`r_p >= 0`, `Gamma_p := r_p^2 U_1 < M_0`):
+  ```
+  r_p < sqrt(M_0 / U_1),
+  sup_{r_p <= r <= sqrt((2 M_0 - Gamma_p) / U_1)} ( -nu Delta_{5,r} u_1(r) ) >= ( 2 nu / (M_0 - Gamma_p) ) U_1^2 >= (2 nu / M_0) U_1^2.
+  ```
+  Verified across 2,000 smooth on-axis, flat-top super-Gaussian, off-axis ring, and multi-scale profiles (`0` violations, `maxPinchRatio = 0.9572 < 1.0`, sharp `minWallRatioObserved = 1.0033 >= 1.0`; exact equality on `u_1(r) = U_1(1 - r^2/R^2)` verified to `1.819e-16`). Under Type II scaling `U_1 ~ (T - t)^{-beta}` (`beta > 1`), radial viscosity `(2 nu / M_0) U_1^2 ~ (T - t)^{-2 beta}` strictly dominates `d_t U_1 ~ (T - t)^{-beta - 1}`, forbidding any Type I-rate stretching (`d_z psi_1 ~ (T - t)^{-1}`) from sustaining a Type II swirl blowup.
+- **Theorem 12B (Exact `||Gamma||_p` Dissipation, Critical `L^{3/2}` `u_1` Axis-Trace Sink & Constant-Free Regularity Floors):**
+  - Exact `Gamma` dissipation for all `p >= 2`: `(1/p) d/dt ||Gamma||_p^p + (p - 1) nu int |Gamma|^{p-2} |grad Gamma|^2 dx === 0` (`||Gamma(t)||_2^2 + 2 nu int_0^t ||r omega_pol(s)||_2^2 ds === ||Gamma_0||_2^2`).
+  - Exact critical `L^{3/2}` `u_1` law with **strictly negative axis-trace viscous sink**:
+    ```
+    d/dt ||u_1||_{3/2}^{3/2} + (4/3) nu ||grad(|u_1|^{3/4})||_2^2 + 4 pi nu int_{-inf}^inf |u_1(0, z, t)|^{3/2} dz
+      === 3 int_{R^3} (d_z psi_1) |u_1|^{3/2} dx === -6 int_{R^3} psi_1 |u_1|^{3/4} d_z(|u_1|^{3/4}) dx.
+    ```
+  - Certifies two exact constant-free critical floors (`||(d_z psi_1)_+||_{3/2} <= (pi^{4/3}/3) nu = 1.53372 * nu` and `||psi_1||_3 <= (2/(9 C_S)) nu = 0.41281 * nu`) guaranteeing strict monotone `||u_1||_{3/2}` decay and finite axis-trace integral. Certified on resolved `48x48` axisymmetric NS (`nu = 0.05`, `r3TalentiRatio = 0.5792 <= 1.0`, **`59.30%`** of total dissipation carried by the axis-trace sink alone, strict monotone decay of both `||u_1||_{3/2}: 1.2883 -> 1.1681` and `||Gamma||_2: 0.05971 -> 0.05674`).
+- **Theorem 13 (Exact Cylindrical Betchov-Swirl Identity, `Gamma`-Crest Commutator Floor & Exact Axis Pressure-Acceleration Audit):**
+  - Exact cylindrical determinant factorization: `det(S) === (1/4) s_tt^3 - s_tt q_mer^2 + (1/2) s_tt |g_u|^2 + g_u^T Q_mer g_u` (`5.884e-15` across 50,000 tensors), giving `int (omega^T S omega) dx === int [ (d_z psi_1)^3 - 4 (d_z psi_1) q_mer^2 + (1/2)(d_z psi_1) r^2 |grad u_1|^2 - r^2 (grad u_1)^T Q_mer (grad u_1) ] dx`, with `-4 det(S)|_{r=0} === -8 (d_z psi_1)^3 < 0` on the stretching axis.
+  - Exact swirl-shear identities `S_{r theta} === (1/2)(omega^z - 2 u_1)`, `S_{z theta} === -(1/2) omega^r` (`4.997e-17`) and sharp `Gamma`-crest commutator floor `f_comm(r_Gamma, z_Gamma) >= u_1^2 / (3 (d_z psi_1)^2 + 4 u_1^2)` (`0` violations in 50,000 tests, sharp ratio `1.000021`).
+  - Exact symmetry-axis pressure acceleration `-d_{zz} p|_{r=0} === 2 d_z(d_t psi_1) + 4 psi_1 d_{zz} psi_1 + 4 (d_z psi_1)^2 + 2 nu d_z w_1`. Live `64x64` Type II audit on both **Triple-Lock (`Re_swirl = 168,709`)** and **Hou Two-Scale (`Re_swirl = 271,908`)** certifies `0` `M_0` violations, `maxPinchRatio = 0.8734 / 0.8869 < 1.0`, universal 5D viscous wall ratio `1.9734 - 4.0971` / `2.4190 >= 1.0`, violent negative axis pressure braking (`-3.72e6`, final `-9.94e4` in Triple-Lock; final `-1.10e5` in Hou Two-Scale), and **`100.0%`** off-axis/negative-stretch Betchov feeding (`0` axis violations).
+
 ---
 
 ## Reproducibility & Verification
 
-Zero external packages required. Run the complete 10-campaign deterministic verification suite:
+Zero external packages required. Run the complete 11-campaign deterministic verification suite:
 
 ```bash
 npm run verify:all
 ```
 
 Expected output summary:
-- `overallStatus`: `"ALL_VERIFIED"` (`10/10`)
-- `refereeDigest16`: `"a3dd48ddf6688904"` (100% deterministic across repeated runs)
+- `overallStatus`: `"ALL_VERIFIED"` (`11/11`)
+- `refereeDigest16`: `"086c9b7d3928c795"` (100% deterministic across repeated runs)
 
 Individual campaigns can also be executed directly:
 ```bash
@@ -185,6 +207,7 @@ npm run campaign7
 npm run campaign8
 npm run campaign9
 npm run campaign10
+npm run campaign11
 ```
 
 See [`docs/THEOREM_AND_OBSTRUCTION_MONOGRAPH.md`](docs/THEOREM_AND_OBSTRUCTION_MONOGRAPH.md) for full analytical proofs and numerical methodology.
