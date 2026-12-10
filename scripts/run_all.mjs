@@ -1,0 +1,76 @@
+/**
+ * Master Deterministic Referee Verification Runner
+ * Executes all 5 campaigns, certifies 5/5 ALL_VERIFIED, computes a canonical
+ * SHA-256 referee digest over deterministic numerical outputs (excluding wall-clock
+ * timings), and writes receipts/latest_verification.json & receipts/referee_digest.txt.
+ *
+ * Author: macxman
+ */
+
+import crypto from "crypto";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+import { runCampaign1 } from "../src/campaign1_exact_3channel_law.mjs";
+import { runCampaign2 } from "../src/campaign2_theorems234_32cubed_regularity.mjs";
+import { runCampaign3 } from "../src/campaign3_restricted_euler_falsification.mjs";
+import { runCampaign4 } from "../src/campaign4_triple_lock_three_wall_obstruction.mjs";
+import { runCampaign5 } from "../src/campaign5_hou_even_z_two_scale_saddle.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+const receiptsDir = path.join(rootDir, "receipts");
+fs.mkdirSync(receiptsDir, { recursive: true });
+
+const t0 = performance.now();
+const campaigns = [
+  runCampaign1(),
+  runCampaign2(),
+  runCampaign3(),
+  runCampaign4(),
+  runCampaign5()
+];
+const elapsedMs = Math.round(performance.now() - t0);
+
+const verifiedCount = campaigns.filter((c) => c.status === "VERIFIED").length;
+const overallStatus = verifiedCount === campaigns.length ? "ALL_VERIFIED" : "VERIFICATION_FAILED";
+
+// Canonical deterministic payload (no wall-clock timestamps or elapsedMs)
+const canonicalPayload = {
+  foundry: "navier-stokes-commutator-depletion-foundry",
+  version: "1.0.0",
+  author: "macxman",
+  overallStatus,
+  verifiedCount,
+  totalCampaigns: campaigns.length,
+  campaigns
+};
+
+const canonicalJson = JSON.stringify(canonicalPayload, null, 2);
+const fullSha256 = crypto.createHash("sha256").update(canonicalJson).digest("hex");
+const refereeDigest16 = fullSha256.slice(0, 16);
+
+const receipt = {
+  ...canonicalPayload,
+  refereeDigest16,
+  fullSha256,
+  elapsedMs
+};
+
+fs.writeFileSync(path.join(receiptsDir, "latest_verification.json"), JSON.stringify(receipt, null, 2) + "\n");
+fs.writeFileSync(path.join(receiptsDir, "referee_digest.txt"), `${refereeDigest16}\n${fullSha256}\n`);
+
+console.log(JSON.stringify({
+  foundry: canonicalPayload.foundry,
+  version: canonicalPayload.version,
+  overallStatus,
+  verifiedCount: `${verifiedCount}/${campaigns.length}`,
+  refereeDigest16,
+  elapsedMs,
+  summaries: campaigns.map((c) => ({ campaign: c.campaign, status: c.status }))
+}, null, 2));
+
+if (overallStatus !== "ALL_VERIFIED") {
+  process.exit(1);
+}

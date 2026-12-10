@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Navier-Stokes Commutator-Depletion Foundry: Exact 3-Channel Conservation Law, Critical L^2_t L^3_x Regularity Criteria, and the Three-Wall Axisymmetric Blowup Obstruction Chain"
+message: "If you use this verification foundry, mathematical theorems, or numerical proofs, please cite this repository."
+type: software
+authors:
+  - alias: macxman
+repository-code: "https://github.com/MacxMan/navier-stokes-commutator-depletion-foundry"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-10"
+keywords:
+  - navier-stokes
+  - commutator-depletion
+  - beale-kato-majda
+  - beirao-da-veiga
+  - axisymmetric-swirl
+  - fluid-dynamics
+  - reproducible-verification

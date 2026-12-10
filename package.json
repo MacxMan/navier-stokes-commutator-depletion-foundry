@@ -1,0 +1,35 @@
+{
+  "name": "navier-stokes-commutator-depletion-foundry",
+  "version": "1.0.0",
+  "description": "Zero-dependency deterministic mathematical & numerical foundry certifying the Exact 3-Channel Commutator-Depletion Law, Commutator-Weighted BKM & Critical L^2_t L^3_x Regularity Theorems on 32^3 3D Navier-Stokes, and the Three-Wall Axisymmetric Blowup Obstruction Chain.",
+  "type": "module",
+  "author": "macxman",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MacxMan/navier-stokes-commutator-depletion-foundry.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/run_all.mjs",
+    "verify:all": "node scripts/run_all.mjs",
+    "campaign1": "node src/campaign1_exact_3channel_law.mjs",
+    "campaign2": "node src/campaign2_theorems234_32cubed_regularity.mjs",
+    "campaign3": "node src/campaign3_restricted_euler_falsification.mjs",
+    "campaign4": "node src/campaign4_triple_lock_three_wall_obstruction.mjs",
+    "campaign5": "node src/campaign5_hou_even_z_two_scale_saddle.mjs"
+  },
+  "keywords": [
+    "navier-stokes",
+    "commutator-depletion",
+    "beale-kato-majda",
+    "beirao-da-veiga",
+    "vortex-stretching",
+    "axisymmetric-swirl",
+    "fluid-dynamics",
+    "millennium-prize-problems",
+    "reproducible-verification"
+  ]
+}

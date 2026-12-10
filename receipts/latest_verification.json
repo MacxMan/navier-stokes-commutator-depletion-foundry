@@ -1,0 +1,193 @@
+{
+  "foundry": "navier-stokes-commutator-depletion-foundry",
+  "version": "1.0.0",
+  "author": "macxman",
+  "overallStatus": "ALL_VERIFIED",
+  "verifiedCount": 5,
+  "totalCampaigns": 5,
+  "campaigns": [
+    {
+      "campaign": "CAMPAIGN_1_EXACT_3CHANNEL_LAW",
+      "status": "VERIFIED",
+      "randomSamples": 10000,
+      "maxIdentityRelErrRandom": 1e-15,
+      "boundViolations": 0,
+      "randomIsotropicMeans": {
+        "ch1Stretch": 0.2016,
+        "ch2Tilt": 0.2975,
+        "ch3Commutator": 0.5008
+      },
+      "extremes": {
+        "uniaxialStretchLock": {
+          "ch1": 1,
+          "ch3": 0
+        },
+        "planarCommutatorLock": {
+          "ch1": 0,
+          "ch3": 1
+        }
+      },
+      "liveTaylorGreen16": {
+        "maxDivU": 4.44e-16,
+        "maxIdentityRelErr": 1.08e-14
+      }
+    },
+    {
+      "campaign": "CAMPAIGN_2_THEOREMS_234_32CUBED_REGULARITY",
+      "status": "VERIFIED",
+      "sharpSobolevR3Constant": 0.538315,
+      "runs": [
+        {
+          "flow": "TAYLOR_GREEN_32",
+          "tPeak": 5.5,
+          "allInequalitiesStrictlyVerified": true,
+          "maxDivU": 1.33e-15,
+          "max3ChannelIdentityErr": 2.24e-15,
+          "calderonZygmundL2RelErr": 1.55e-14,
+          "theorem2_CommWeightedBKM_Ratio": 0.7075,
+          "theorem3_CriticalL2tL3x_Boost": 2.37,
+          "theorem4_QuarticHorizonBoostTStar": 11.62,
+          "globalDeltaCommEff": 0.5416,
+          "top1PctCore": {
+            "ch1Stretch": 0.1539,
+            "ch2Tilt": 0.0696,
+            "ch3Commutator": 0.7765,
+            "commutatorDepletionSharePct": 79.1
+          }
+        },
+        {
+          "flow": "KIDA_PELZ_32",
+          "tPeak": 1.25,
+          "allInequalitiesStrictlyVerified": true,
+          "maxDivU": 2.22e-15,
+          "max3ChannelIdentityErr": 2.09e-14,
+          "calderonZygmundL2RelErr": 3e-14,
+          "theorem2_CommWeightedBKM_Ratio": 0.7913,
+          "theorem3_CriticalL2tL3x_Boost": 2.54,
+          "theorem4_QuarticHorizonBoostTStar": 11.65,
+          "globalDeltaCommEff": 0.5413,
+          "top1PctCore": {
+            "ch1Stretch": 0.1186,
+            "ch2Tilt": 0.3746,
+            "ch3Commutator": 0.5068,
+            "commutatorDepletionSharePct": 51.7
+          }
+        },
+        {
+          "flow": "RANDOM_TURBULENCE_32",
+          "tPeak": 1.65,
+          "allInequalitiesStrictlyVerified": true,
+          "maxDivU": 8.88e-16,
+          "max3ChannelIdentityErr": 1.37e-15,
+          "calderonZygmundL2RelErr": 2.21e-15,
+          "theorem2_CommWeightedBKM_Ratio": 0.6644,
+          "theorem3_CriticalL2tL3x_Boost": 2.95,
+          "theorem4_QuarticHorizonBoostTStar": 26.65,
+          "globalDeltaCommEff": 0.4401,
+          "top1PctCore": {
+            "ch1Stretch": 0.0647,
+            "ch2Tilt": 0.0479,
+            "ch3Commutator": 0.8874,
+            "commutatorDepletionSharePct": 86.3
+          }
+        }
+      ]
+    },
+    {
+      "campaign": "CAMPAIGN_3_RESTRICTED_EULER_FALSIFICATION",
+      "status": "VERIFIED",
+      "restrictedEulerBlowup": {
+        "blowupTime": 3.9802,
+        "vorticityAmp": 500.09,
+        "asymptoticCh1Stretch": 0.1626,
+        "asymptoticCh2Tilt": 0,
+        "asymptoticCh3Commutator": 0.8374
+      },
+      "real3DNavierStokesTG16": {
+        "tEnd": 5.5,
+        "maxVorticity": 3.814,
+        "top1PctCoreCh1Stretch": 0.4809,
+        "top1PctCoreCh2Tilt": 0,
+        "top1PctCoreCh3Commutator": 0.5191
+      },
+      "real3DNavierStokesIsotropic16": {
+        "tEnd": 1.5,
+        "maxVorticity": 6.665,
+        "top1PctCoreCh1Stretch": 0.1132,
+        "top1PctCoreCh2Tilt": 0.0935,
+        "top1PctCoreCh3Commutator": 0.7934
+      }
+    },
+    {
+      "campaign": "CAMPAIGN_4_TRIPLE_LOCK_THREE_WALL_OBSTRUCTION",
+      "status": "VERIFIED",
+      "tripleLock": {
+        "label": "TRIPLE_LOCK_1300_SELF_QUENCH",
+        "initialMaxU1": 59.8,
+        "peakAxisAmp": 40.18,
+        "peakStep": 900,
+        "peakMaxU1": 2404.7,
+        "finalAxisAmp": 12.73,
+        "finalMaxU1": 781.1,
+        "initialPeakR": 0.1746,
+        "finalPeakR": 0.946,
+        "finalPeakCh3Comm": 0.9998,
+        "minAxisStretchPostPeak": -229.4,
+        "maxReignitedNegPsi1": 16.913,
+        "finalPoissonRelRes": 6.5e-7
+      },
+      "houControl": {
+        "label": "HOU_ALIGNED_CONVERGING_CONTROL",
+        "initialMaxU1": 259.3,
+        "peakAxisAmp": 1,
+        "peakStep": 0,
+        "peakMaxU1": 259.3,
+        "finalAxisAmp": 0.01,
+        "finalMaxU1": 36.8,
+        "initialPeakR": 0.1746,
+        "finalPeakR": 0.2971,
+        "finalPeakCh3Comm": 0.9966,
+        "minAxisStretchPostPeak": -1947.2,
+        "maxReignitedNegPsi1": 0,
+        "finalPoissonRelRes": 0.000011
+      }
+    },
+    {
+      "campaign": "CAMPAIGN_5_HOU_EVEN_Z_TWO_SCALE_SADDLE",
+      "status": "VERIFIED",
+      "singleScale": {
+        "label": "HOU_EVEN_Z_PURE_SELF_DRIVEN_RING",
+        "initialU1PeakR": 0.1341,
+        "finalU1PeakR": 0.3705,
+        "finalU1PeakZ": 0.0304,
+        "finalPeakR": 0.3879,
+        "peakU1Amp": 1,
+        "finalU1Amp": 0.04,
+        "peakWAmp": 1,
+        "minPeakCh3Breach": 0.628,
+        "maxPeakCh3SelfHealRebound": 0.9782,
+        "finalPeakCh1Stretch": 0.0065,
+        "finalPeakCh3Comm": 0.9782,
+        "finalBKMCommRatio": 0.3584
+      },
+      "twoScale": {
+        "label": "HOU_TWO_SCALE_INNER_RING_OUTER_COLLAR",
+        "initialU1PeakR": 0.0769,
+        "finalU1PeakR": 0.0168,
+        "finalU1PeakZ": 0.2211,
+        "finalPeakR": 0.012,
+        "peakU1Amp": 16.91,
+        "finalU1Amp": 16.91,
+        "peakWAmp": 1.81,
+        "minPeakCh3Breach": 0.5661,
+        "maxPeakCh3SelfHealRebound": 0.941,
+        "finalPeakCh1Stretch": 0.0183,
+        "finalPeakCh3Comm": 0.932,
+        "finalBKMCommRatio": 0.6694
+      }
+    }
+  ],
+  "refereeDigest16": "4eafbb33e3c399ae",
+  "fullSha256": "4eafbb33e3c399ae68abff5f4d9ea6e39c3bdb59da3ea2b1bf2895c187ee1f2e",
+  "elapsedMs": 73434
+}

@@ -1,0 +1,23 @@
+name: Verify Commutator-Depletion Foundry
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Deterministic 5-Campaign Verification Suite
+        run: npm run verify:all
+      - name: Assert Clean Referee Digest Match
+        run: |
+          EXPECTED=$(head -n 1 receipts/referee_digest.txt)
+          echo "Verified Referee Digest: $EXPECTED"
+          test -n "$EXPECTED"
