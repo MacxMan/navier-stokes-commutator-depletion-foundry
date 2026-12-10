@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "Navier-Stokes Commutator-Depletion Foundry: Theorems 1-13 (Exact 3-Channel Conservation Law, Critical L^2_t L^3_x & L^{3/2} Floors, Master [S, Omega] Repeller PDE, 1/7 Riccati Vise, Betchov 1/4 Floor, Exact D_t Q Sheet-to-Core Law, Localized Q_r Commutator-CKN, O((r_c/L)^4) Far-Field Decoupling & Axisymmetric Type II Gamma-Ceiling 5D Viscous Wall) and the Three-Wall Axisymmetric Obstruction Chain"
+title: "Navier-Stokes Commutator-Depletion Foundry: Theorems 1-19 (Exact 3-Channel Conservation Law, Critical L^2_t L^3_x & L^{3/2} Floors, Master [S, Omega] Repeller PDE, 1/7 Riccati Vise, Betchov 1/4 Floor, Exact D_t Q Sheet-to-Core Law, Localized Q_r Commutator-CKN, O((r_c/L)^4) Far-Field Decoupling, Axisymmetric Type II Gamma-Ceiling 5D Viscous Wall, Dual Critical L^{3/2} Floor 6.90173*nu, Exact 5D-Laplacian Closure, Weak-L^{3/2} Dual Self-Similar/Ancient Liouville Theorem, Pointwise 5D-to-3D Kernel Domination / ||w_1||_{L^1} Floor, Arbitrary-Amplitude (p,a) Weighted-Gamma Master Identity / Super-Quadratic Wall / One-Sided 2*nu/r Max Principle / 2x Critical L^3 Swirl Floor & Localized Weak-L^{3/2} Dual CKN) and the Three-Wall Axisymmetric Obstruction Chain"
 message: "If you use this verification foundry, mathematical theorems, or numerical proofs, please cite this repository."
 type: software
 authors:
   - alias: macxman
 repository-code: "https://github.com/MacxMan/navier-stokes-commutator-depletion-foundry"
 license: MIT
-version: "7.0.0"
+version: "10.0.0"
 date-released: "2026-12-10"
 keywords:
   - navier-stokes

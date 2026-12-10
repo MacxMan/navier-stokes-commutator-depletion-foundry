@@ -1,7 +1,7 @@
 {
   "name": "navier-stokes-commutator-depletion-foundry",
-  "version": "7.0.0",
-  "description": "Zero-dependency deterministic mathematical & numerical foundry certifying Theorems 1-13 (Exact 3-Channel Commutator-Depletion Law, Critical L^2_t L^3_x & L^{3/2} Regularity Floors, Master [S, Omega] Evolution PDE, 4-Mode Vortex-Core Source, 1/7 Riccati Vise, Dual Ellipsoidal Pressure Action, Exact Betchov-Commutator 1/4 Floor, Exact D_t Q Sheet-to-Core Transition Law, Localized Parabolic-Cylinder Q_r Commutator-CKN, O((r_c/L)^4) Far-Field Pressure Decoupling, Exact Gamma-Ceiling 5D Viscous Wall, Critical L^{3/2} Axis-Trace Sink & Cylindrical Betchov-Swirl Type II Barrier) and the Three-Wall Axisymmetric Obstruction Chain.",
+  "version": "10.0.0",
+  "description": "Zero-dependency deterministic mathematical & numerical foundry certifying Theorems 1-19 (Exact 3-Channel Commutator-Depletion Law, Critical L^2_t L^3_x & L^{3/2} Regularity Floors, Master [S, Omega] Evolution PDE, 4-Mode Vortex-Core Source, 1/7 Riccati Vise, Dual Ellipsoidal Pressure Action, Exact Betchov-Commutator 1/4 Floor, Exact D_t Q Sheet-to-Core Transition Law, Localized Parabolic-Cylinder Q_r Commutator-CKN, O((r_c/L)^4) Far-Field Pressure Decoupling, Exact Gamma-Ceiling 5D Viscous Wall, Critical L^{3/2} Axis-Trace Sink, Cylindrical Betchov-Swirl Type II Barrier, Dual Critical L^{3/2} Enstrophy-Monotonicity Floor 6.90173*nu, Exact R^3 5D-Laplacian Axisymmetric Closure, Exact Weak-L^{3/2} Dual Self-Similar/Ancient Liouville Theorem, Pointwise 5D-to-3D Kernel Domination / ||w_1||_{L^1} Floor, Arbitrary-Amplitude (p,a) Weighted-Gamma Master Identity / Super-Quadratic Wall / One-Sided 2*nu/r Max Principle / 2x Critical L^3 Swirl Floor, and Localized Weak-L^{3/2} Dual CKN + Pressure-Q Virial) and the Three-Wall Axisymmetric Obstruction Chain.",
   "type": "module",
   "author": "macxman",
   "license": "MIT",
@@ -25,7 +25,10 @@
     "campaign8": "node src/campaign8_theorems78_riccati_vise_dual_pressure_L32.mjs",
     "campaign9": "node src/campaign9_theorem9_betchov_quarter_floor.mjs",
     "campaign10": "node src/campaign10_theorems1011_DtQ_flux_localized_CKN.mjs",
-    "campaign11": "node src/campaign11_theorems1213_axisymmetric_typeII_barrier.mjs"
+    "campaign11": "node src/campaign11_theorems1213_axisymmetric_typeII_barrier.mjs",
+    "campaign12": "node src/campaign12_theorems1415_dual_L32_liouville_5D_elliptic.mjs",
+    "campaign13": "node src/campaign13_theorems1617_weak_L32_liouville_5D_kernel_L1.mjs",
+    "campaign14": "node src/campaign14_theorems1819_large_amp_weighted_gamma_local_weak_ckn.mjs"
   },
   "keywords": [
     "navier-stokes",

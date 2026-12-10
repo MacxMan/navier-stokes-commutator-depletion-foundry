@@ -1,10 +1,10 @@
 {
   "foundry": "navier-stokes-commutator-depletion-foundry",
-  "version": "7.0.0",
+  "version": "10.0.0",
   "author": "macxman",
   "overallStatus": "ALL_VERIFIED",
-  "verifiedCount": 11,
-  "totalCampaigns": 11,
+  "verifiedCount": 14,
+  "totalCampaigns": 14,
   "campaigns": [
     {
       "campaign": "CAMPAIGN_1_EXACT_3CHANNEL_LAW",
@@ -683,9 +683,426 @@
           "axisBetchovViolations": 0
         }
       ]
+    },
+    {
+      "campaign": "CAMPAIGN_12_THEOREMS_14_15_DUAL_L32_LIOUVILLE_AND_5D_ELLIPTIC_CLOSURE",
+      "status": "VERIFIED",
+      "exactConstants": {
+        "C_S": 0.538315,
+        "classicalL32FloorOverNu": 3.45086,
+        "theorem8FloorOverNu": 3.75682,
+        "theorem14DualFloorOverNu": 6.90173
+      },
+      "theorem14Live32": [
+        {
+          "flow": "TAYLOR_GREEN_32",
+          "t": 5.5,
+          "intWTSW": 323.984,
+          "rhsThm14": 559829.611,
+          "normS_32": 51.2393,
+          "normDual_32": 57.6122,
+          "dualBoostVsClassicalL32": 1.779,
+          "thm14BoundHolds": true
+        },
+        {
+          "flow": "RANDOM_TURB_32",
+          "t": 1.65,
+          "intWTSW": 4817.852,
+          "rhsThm14": 22685295.819,
+          "normS_32": 170.3123,
+          "normDual_32": 190.0988,
+          "dualBoostVsClassicalL32": 1.792,
+          "thm14BoundHolds": true
+        },
+        {
+          "flow": "KIDA_PELZ_32",
+          "t": 1.25,
+          "intWTSW": 1809.87,
+          "rhsThm14": 7005481.323,
+          "normS_32": 116.7463,
+          "normDual_32": 137.5345,
+          "dualBoostVsClassicalL32": 1.698,
+          "thm14BoundHolds": true
+        }
+      ],
+      "theorem14Complementarity": {
+        "basinA": {
+          "label": "UNIAXIAL_STRETCHED_VORTEX_CORE",
+          "nu": 1.25,
+          "r3TalentiSRatio": 0.2775,
+          "nuMinClassical": 2.6912,
+          "nuMinThm8": 1.4724,
+          "nuMinThm14": 1.0427,
+          "classicalFails": true,
+          "thm8Fails": true,
+          "thm14Passes": true,
+          "t0_normW_2": 5.4558,
+          "tEnd_normW_2": 4.6289,
+          "strictMonotoneEnstrophyDecay": true
+        },
+        "basinB": {
+          "label": "HIGH_COMMUTATOR_VORTEX_SHEET",
+          "nu": 2,
+          "r3TalentiSRatio": 0.4007,
+          "nuMinClassical": 5.9376,
+          "nuMinThm8": 1.1277,
+          "nuMinThm14": 3.9166,
+          "classicalFails": true,
+          "thm14Fails": true,
+          "thm8Passes": true,
+          "t0_normW_32": 28.9769,
+          "tEnd_normW_32": 25.6934,
+          "strictMonotoneL32VorticityDecay": true
+        }
+      },
+      "theorem15Aand15Bi": {
+        "id15A_i_relErr": 9.999e-15,
+        "id15A_ii_relErr": 4.289e-15,
+        "id15B_swirlEnstrophySplit_relErr": 2.745e-16,
+        "id15B_meridEnstrophySplit_relErr": 8.381e-15,
+        "id15B_totalGradUEqOmega_relErr": 7.838e-15,
+        "maxWthEqRW1Err": 1.776e-15,
+        "gradPsiOverCSW1_65": 0.21478,
+        "psi6OverCS2W1_65": 0.12062,
+        "axisPsiBoundRatio": 0.12697,
+        "dzPsi6OverCSW1_2": 0.19596,
+        "dzPsi3SqOverCSDz2W12": 0.16953,
+        "axisStretchEnergySharePct": 23.27,
+        "allExactAndBoundsHold": true
+      },
+      "theorem15BLiveAxisymmetric": {
+        "gronwallViolations": 0,
+        "oppositeSignViolations": 0,
+        "peakPositiveU1Stretch": 8.6911,
+        "maxGronwallRatio": 0.0698,
+        "maxDzPsi2OverWth2": 0.3311,
+        "lerayDzPsi2EnergyRatio": 0.00106,
+        "u1Sq_0": 2.60025,
+        "u1Sq_End": 2.29401,
+        "u1AxisSinkIntegral": 0.11664,
+        "gronwallClosureHolds": true
+      }
+    },
+    {
+      "campaign": "CAMPAIGN_13_THEOREMS_16_17_WEAK_L32_LIOUVILLE_AND_5D_KERNEL_L1_FLOOR",
+      "status": "VERIFIED",
+      "exactConstants": {
+        "K_H_hardyRearrangement": 1.539339,
+        "weakThm8FloorOverNu": 0.707227,
+        "weakThm14FloorOverNu": 1.299259,
+        "weakDzPsi1FloorOverNu": 0.288724,
+        "weakPsi1FloorOverNu": 0.17911,
+        "k5WeakL3Const": 0.277514,
+        "w1L1FloorOverNu": 0.64541
+      },
+      "hardyAndSelfSimilar": {
+        "exactHardyMatchErr": 4.441e-16,
+        "nearExtremizerRatios": [
+          {
+            "eps": 0.5,
+            "ratio": 0.75
+          },
+          {
+            "eps": 0.2,
+            "ratio": 0.918367
+          },
+          {
+            "eps": 0.1,
+            "ratio": 0.972223
+          },
+          {
+            "eps": 0.05,
+            "ratio": 0.991747
+          }
+        ],
+        "selfSimilarScaleTest": [
+          {
+            "R_over_eps": 10,
+            "strongL32_diverges": 4.2413,
+            "weakL32inf_frozen": 1.16933,
+            "strongFailsThm14_6902": false,
+            "weakPassesThm16_1299": true
+          },
+          {
+            "R_over_eps": 1000,
+            "strongL32_diverges": 8.8222,
+            "weakL32inf_frozen": 1.16933,
+            "strongFailsThm14_6902": true,
+            "weakPassesThm16_1299": true
+          },
+          {
+            "R_over_eps": 1000000,
+            "strongL32_diverges": 14.0044,
+            "weakL32inf_frozen": 1.16933,
+            "strongFailsThm14_6902": true,
+            "weakPassesThm16_1299": true
+          }
+        ],
+        "sharpnessVerified": true
+      },
+      "theorem16Live32": [
+        {
+          "flow": "TAYLOR_GREEN_32",
+          "intWTSW": 323.984,
+          "rhsWeak14": 1398368.609,
+          "weakDual_L32inf": 27.0906,
+          "strongDual_L32": 57.6122,
+          "weakToStrongDualRatio": 0.4702,
+          "weak8_L32inf": 9.8186,
+          "strong8_L32": 23.6654,
+          "weakS_L32inf": 24.5723,
+          "weak14BoundHolds": true
+        },
+        {
+          "flow": "RANDOM_TURB_32",
+          "intWTSW": 4817.852,
+          "rhsWeak14": 66292048.571,
+          "weakDual_L32inf": 104.5766,
+          "strongDual_L32": 190.0988,
+          "weakToStrongDualRatio": 0.5501,
+          "weak8_L32inf": 29.6344,
+          "strong8_L32": 58.7633,
+          "weakS_L32inf": 100.0398,
+          "weak14BoundHolds": true
+        },
+        {
+          "flow": "KIDA_PELZ_32",
+          "intWTSW": 1809.87,
+          "rhsWeak14": 21768286.341,
+          "weakDual_L32inf": 80.4518,
+          "strongDual_L32": 137.5345,
+          "weakToStrongDualRatio": 0.585,
+          "weak8_L32inf": 27.1317,
+          "strong8_L32": 47.8669,
+          "weakS_L32inf": 70.4232,
+          "weak14BoundHolds": true
+        }
+      ],
+      "theorem17AKernel": {
+        "kernelTests": 5000,
+        "kernelViolations": 0,
+        "maxK5OverK3": 0.893907,
+        "minK5OverK3": 6.564e-9,
+        "maxAxisRatioErr": 7.216e-16,
+        "fieldDomViolations": 0,
+        "maxPsi1OverPhi3": 0.35772,
+        "normW1_L1": 3.3081,
+        "weakPsi1_L3inf": 0.10279,
+        "weakL3BoundRatio": 0.11196,
+        "allKernelChecksPass": true
+      },
+      "theorem17BC": {
+        "hugeSwirlBasin": {
+          "nu": 0.05,
+          "t0_ReSwirl_M0OverNu": 164.95,
+          "t0_w1L1": 0.0078,
+          "exactW1L1Floor_06454nu": 0.03227,
+          "t0_belowW1L1Floor": true,
+          "t0_weakPsi1_L3inf": 0.000091,
+          "exactWeakPsi1Floor_01791nu": 0.008956,
+          "t0_belowWeakPsi1Floor": true,
+          "t0_normU1_L32": 34.8121,
+          "tEnd_normU1_L32": 33.7078,
+          "strictMonotoneU1Decay": true,
+          "l1ForcingBoundHolds": true
+        },
+        "pureW1L1AxisSink": {
+          "t0_w1L1": 2.08254,
+          "tEnd_w1L1": 2.04648,
+          "intAxisTraceSink": 0.02356,
+          "axisSinkShareOfL1DecayPct": 65.35,
+          "strictMonotoneW1L1Decay": true,
+          "axisSinkBelowTotalDrop": true
+        }
+      }
+    },
+    {
+      "campaign": "Campaign 14: Theorems 18 & 19 — Arbitrary-Amplitude (p,a) Weighted-Gamma Master Identity, Super-Quadratic Wall, One-Sided 2*nu/r Max Principle, 2x Critical L^3 Swirl Floor & Localized Weak-L^{3/2} Dual CKN",
+      "status": "VERIFIED",
+      "theorem18A_superQuadraticWall": {
+        "totalProfilesTested": 2000,
+        "summary": [
+          {
+            "alpha": 0,
+            "cWall": 2,
+            "wallExponent": 2,
+            "capSharpnessRatio": 1,
+            "violations": 0,
+            "maxPinchRatio": 0.927,
+            "minWallRatio": 1.0977
+          },
+          {
+            "alpha": 0.25,
+            "cWall": 1.8201,
+            "wallExponent": 2.1429,
+            "capSharpnessRatio": 1,
+            "violations": 0,
+            "maxPinchRatio": 0.9327,
+            "minWallRatio": 1.0803
+          },
+          {
+            "alpha": 0.5,
+            "cWall": 1.625783,
+            "wallExponent": 2.3333,
+            "capSharpnessRatio": 1,
+            "violations": 0,
+            "maxPinchRatio": 0.9394,
+            "minWallRatio": 1.0639
+          },
+          {
+            "alpha": 1,
+            "cWall": 1.185185,
+            "wallExponent": 3,
+            "capSharpnessRatio": 1,
+            "violations": 0,
+            "maxPinchRatio": 0.9652,
+            "minWallRatio": 1.0359
+          },
+          {
+            "alpha": 1.5,
+            "cWall": 0.65536,
+            "wallExponent": 5,
+            "capSharpnessRatio": 1,
+            "violations": 0,
+            "maxPinchRatio": 0.9742,
+            "minWallRatio": 1.0105
+          }
+        ],
+        "allHold": true
+      },
+      "theorem18B_oneSidedMaxPrinciple": {
+        "alphaTested": 1,
+        "maxPdeIdentityRelErr": 8.459e-15,
+        "t0_ReSwirl_M0OverNu": 30.83,
+        "peakInflowOverNuPerR": 0.8715,
+        "peakOutflowOverNuPerR": 4.2529,
+        "inflowBelowThreshold_2MinusAlpha": true,
+        "outflowExceedsThreshold_2MinusAlpha": true,
+        "t0_maxUtheta_G1": 6.51708,
+        "tEnd_maxUtheta_G1": 6.3994,
+        "t0_maxG05": 3.03545,
+        "tEnd_maxG05": 2.98872,
+        "strictMonotoneG1": true,
+        "strictMonotoneG05": true
+      },
+      "theorem18C_weightedGammaMasterIdentity": {
+        "criticalL3SwirlFloors": {
+          "weakDzPosOverNu": 0.577448,
+          "weakPsi1OverNu": 0.35822,
+          "w1L1OverNu": 1.29082,
+          "improvementOverThm17B": 2
+        },
+        "analyticChecks": [
+          {
+            "p": 2,
+            "a": 0.5,
+            "label": "arbitrary-amp sub-2 (p=2, a=0.5)",
+            "axisCoeff": 0.875,
+            "relErr": 7.064e-15
+          },
+          {
+            "p": 2,
+            "a": 2,
+            "label": "u^theta L^2 energy (p=2, a=2)",
+            "axisCoeff": 2,
+            "relErr": 6.502e-15
+          },
+          {
+            "p": 2,
+            "a": 3,
+            "label": "scale-invariant r^{-3} weight (p=2, a=3)",
+            "axisCoeff": 1.5,
+            "relErr": 5.172e-15
+          },
+          {
+            "p": 3,
+            "a": 3,
+            "label": "CRITICAL Prodi-Serrin ||u^theta||_3^3 (p=3, a=3)",
+            "axisCoeff": 3,
+            "relErr": 2.025e-15
+          },
+          {
+            "p": 4,
+            "a": 0.75,
+            "label": "arbitrary-amp higher p (p=4, a=0.75)",
+            "axisCoeff": 1.3594,
+            "relErr": 4.008e-15
+          },
+          {
+            "p": 6,
+            "a": 1.25,
+            "label": "arbitrary-amp p=6 (p=6, a=1.25)",
+            "axisCoeff": 2.2396,
+            "relErr": 4.378e-15
+          }
+        ],
+        "allAnalyticExact": true,
+        "largeAmplitudeLiveRun": {
+          "nu": 0.02,
+          "t0_ReSwirl_M0OverNu": 112.11,
+          "t0_w1L1": 1.1806,
+          "exceedsThm17SmallDataByFactor": 91.46,
+          "t0_weakDzPosOverNu_L": 1.972,
+          "exceedsCritL3FloorByFactor": 3.42,
+          "certifiedExponent_a": 0.593,
+          "t0_normH2Sq": 1.1089,
+          "tEnd_normH2Sq": 1.09481,
+          "t0_normH4Sq": 2.98152,
+          "tEnd_normH4Sq": 2.89906,
+          "intSingularAxisDissipation": 0.001387,
+          "strictMonotoneH2": true,
+          "strictMonotoneH4": true
+        }
+      },
+      "theorem19_localizedWeakDualCKN_and_pressureQVirial": {
+        "localizedWeakFloors": {
+          "K_H": 1.539339,
+          "localWeakThm8FloorOverNu": 0.707227,
+          "localWeakThm14FloorOverNu": 1.299259
+        },
+        "flows": [
+          {
+            "flow": "TAYLOR_GREEN_32",
+            "pressureQVirialRelErr": 2.046e-14,
+            "normGradPSq": 48.631,
+            "lhsLocalDual": 62.414,
+            "rhsLocalWeakDual": 4795.67,
+            "localWeakDual_L32inf": 6.8497,
+            "localStrongDual_L32": 13.9872,
+            "localWeak8_L32inf": 2.4448,
+            "localWeakS_L32inf": 6.2126,
+            "localWeakDualBoundHolds": true
+          },
+          {
+            "flow": "RANDOM_TURB_32",
+            "pressureQVirialRelErr": 8.637e-15,
+            "normGradPSq": 1474.174,
+            "lhsLocalDual": 485.438,
+            "rhsLocalWeakDual": 62367.633,
+            "localWeakDual_L32inf": 22.546,
+            "localStrongDual_L32": 40.7889,
+            "localWeak8_L32inf": 6.1634,
+            "localWeakS_L32inf": 21.2119,
+            "localWeakDualBoundHolds": true
+          },
+          {
+            "flow": "KIDA_PELZ_32",
+            "pressureQVirialRelErr": 3.169e-14,
+            "normGradPSq": 401.853,
+            "lhsLocalDual": 112.922,
+            "rhsLocalWeakDual": 14835.169,
+            "localWeakDual_L32inf": 17.2552,
+            "localStrongDual_L32": 29.5719,
+            "localWeak8_L32inf": 5.8178,
+            "localWeakS_L32inf": 15.197,
+            "localWeakDualBoundHolds": true
+          }
+        ],
+        "allHold": true
+      }
     }
   ],
-  "refereeDigest16": "086c9b7d3928c795",
-  "fullSha256": "086c9b7d3928c795655f2615dbc15bad04c137db2d878fe002b3bf51519a39bb",
-  "elapsedMs": 242048
+  "refereeDigest16": "588d869fef3eacb2",
+  "fullSha256": "588d869fef3eacb27f5bbaa50cef3306568b4d24e9d17200f26448d8e37098c9",
+  "elapsedMs": 314428
 }
