@@ -14,10 +14,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run Deterministic 5-Campaign Verification Suite
+      - name: Run Deterministic 21-Campaign Verification Suite
         run: npm run verify:all
-      - name: Assert Clean Referee Digest Match
+      - name: Assert Exact Frozen Referee Digest Match
         run: |
-          EXPECTED=$(head -n 1 receipts/referee_digest.txt)
-          echo "Verified Referee Digest: $EXPECTED"
-          test -n "$EXPECTED"
+          ACTUAL=$(head -n 1 receipts/referee_digest.txt)
+          EXPECTED="80ed6e2889207fd9"
+          echo "Verified Referee Digest: $ACTUAL (expected: $EXPECTED)"
+          test "$ACTUAL" = "$EXPECTED"
+          git diff --exit-code receipts/referee_digest.txt
