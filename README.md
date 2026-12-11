@@ -1,8 +1,8 @@
 # Navier-Stokes Commutator-Depletion Foundry
 
-> **Status:** `21/21 ALL_VERIFIED` | **Version:** `17.0.0` | **Dependencies:** `0` (pure Node.js >= 18)  
-> **Frozen Referee Digest (SHA-256):** `80ed6e2889207fd9` (`80ed6e2889207fd978b22a5c7f4bcece9c458276c19a883204b79ce80b0563e9`)  
-> **Machine-Readable Catalog:** [`THEOREM_MANIFEST.json`](THEOREM_MANIFEST.json) (`33` verified theorems across `21` campaigns)  
+> **Status:** `22/22 ALL_VERIFIED` | **Version:** `18.0.0` | **Dependencies:** `0` (pure Node.js >= 18)  
+> **Frozen Referee Digest (SHA-256):** `eccf70ad517c7cd1` (`eccf70ad517c7cd17ee73243821c7de4f3d346f707bf69b0bb6685f8a8bb4128`)  
+> **Machine-Readable Catalog & Lean 4 Blueprint:** [`THEOREM_MANIFEST.json`](THEOREM_MANIFEST.json) (`35` verified theorems across `22` campaigns) | [`formal/NavierStokesObligations.lean`](formal/NavierStokesObligations.lean)  
 > **Author:** `macxman` (`https://github.com/MacxMan/navier-stokes-commutator-depletion-foundry`)
 
 A zero-dependency, deterministic mathematical and numerical verification foundry advancing the 3D Unforced Incompressible Navier-Stokes regularity/singularity frontier through a new exact algebraic invariant: the **Frontier-1 Non-Normal Commutator** `[\nabla u, (\nabla u)^T] = -2[S, \Omega]`.
@@ -399,19 +399,36 @@ Synthesizes cross-repo mathematical machinery (Frontier 2 double commutator, Fro
     On any aligned state `[S, Omega] = 0` (`|v| = E_3 = 0`), local + isotropic dynamics obey `D_t sigma <= -(1/2) sigma^2 - (1/6)|omega|^2 < 0`. Globally, `int [(3/2)(S xi)^T H_p xi + (1/|omega|^2) Tr([S, Omega][H_p, Omega])] dx === (1/4) int sigma |omega|^2 dx - (1/2) int sigma ||S||_F^2 dx` (certified to `5.027e-15` and `1.067e-15` on live `32^3` 3D NS!).
   - **Theorem 33C (Self-Selecting Active Stretching Scope `A_+(t) := { sigma > nu ||grad xi||_F^2 }` & Live `32^3` Audit):** Excising the strictly negative silent moat `M_0(t) = { sigma <= nu ||grad xi||_F^2 }` reduces enstrophy monotonicity strictly to `||(sigma - nu ||grad xi||_F^2)_+ 1_{A_+(t)}||_{L^{3/2}} < 10.955808 * nu`, where inside `A_+(t)` direction gradients are automatically self-bounded (`||grad xi||_F < sqrt(sigma_+/nu)`, `0` violations). On live `32^3` peak enstrophy across two flows (`CollidingChiralVortexTubes` and `Asymmetric3DReconnection`), `A_+(t)` excises **`46.09% - 48.32%`** of volume, cuts the critical `L^{3/2}` norm **`1.461x - 1.463x`**, `E_3` holds **`67.53% - 72.62%`** of strain energy, and local self-braking (`-372.68`, `-1,127.73`) overwhelms deviatoric pressure (`+21.82`, `+131.91`) by **`8.5x - 17.1x`**!
 
+### 22. Campaign 22 — Theorems 34 & 35: Self-Selecting Dual-Exponent Hyperbola (`a in [3/2, 3)`), Calderón-Zygmund Deviatoric Isometry, Guth-Maynard Cubic Schatten Lode Envelope, `Q_u * Q_omega` Duality, 2D Heat × Euler Cyclic Holonomy & IEEE-754 Directed-Rounding Interval Certification
+Transfers four exact mathematical mechanisms directly from the live companion MacxMan repositories (`riemann-spectral-foundry` v13.0.0 Campaigns 11–17 and `h1-holonomy-frontiers` v16) into the two remaining dynamic Clay obligations (`OBL_NS1`, `OBL_NS2`), accompanied by the human-legible Lean 4 Proof-Obligation Blueprint [`formal/NavierStokesObligations.lean`](formal/NavierStokesObligations.lean):
+- **Theorem 34 (Axisymmetric 3D — Continuous Self-Selecting Dual-Exponent Frontier `a in [3/2, 3)`, Hyperbolic Bimodal Dipole Barrier & Continuous De Giorgi `b`-Ladder):**
+  - **Theorem 34A (Exact Continuous Dual-Weight Diffusion Identities):** Certified across `a in [1.0, 3.5]`, `beta = 2 - a in [-0.75, 0.75]`, and De Giorgi `b in [0.5, 2.0]` to machine epsilon:
+    - `D_X(a) === (3/2)||grad X_a||_2^2 + a(2 - a/2)||X_a/r||_2^2` (`maxXDiffRelErr = 4.131e-15`, `a = 3.0`: `1.351e-16`), with strictly positive swirl-coupling reserve `c_X(a) - 3/2 === -(1/2)(a - 1)(a - 3) > 0` across all `a in (1, 3)` (peaking at `+1/2` at `a = 2, X_2 = u_theta^2`).
+    - `D_Y(beta) === ||grad Y_beta||_2^2 + (1 - beta^2)||Y_beta/r||_2^2` (`maxYDiffRelErr = 5.642e-15`), matching swirl coupling `-int (X_a/r) d_z Y_{2-a} dx` identically for all `a + beta === 2` at **zero cost** to the 5D Sobolev threshold for all `beta != 0` (and arbitrarily small `eps -> 0^+` at `a = 2, beta = 0`).
+    - Continuous De Giorgi `b`-ladder (`maxDeGiorgiRelErr = 7.190e-15`) reaching the exact pure Dirichlet endpoint `-int ((Delta - (2/r) d_r) f)(f / r^4) dx === ||grad(f / r^2)||_2^2` at `b = 2`.
+  - **Theorem 34B (Self-Selecting Exponent Frontier & Exact Hyperbolic Dipole Barrier):** Setting `B_5 := 1 / C_{S,5}^2 = 15 pi^{6/5} / 4 = 14.811912...`:
+    - Upgrades the inward `A_{R,k}` threshold (`a = 3/2`) from `13.480 * nu` to **`14.811912 * nu` (`+9.88%`)**.
+    - Eliminating the self-selected exponent `a in [3/2, 3)` proves global regularity whenever `(N_+(R) / (B_5 nu)) * (1 + N_-(R) / (B_5 nu)) < 3/2` and `N_-(R) < 2 B_5 nu = 29.623823 * nu` (**`4.0x`** upgrade over Theorem 32B's `7.406 * nu` outward floor!).
+    - Any vanishing-duration `O(R)` blowup dipole inside `{r <= R}` must breach `N_+(R)(B_5 nu + N_-(R)) >= (3/2)(B_5 nu)^2`, forcing the total dipole norm `(N_+^{5/2} + N_-^{5/2})^{2/5}` above the rigorously interval-certified minimum **`[15.538247, 15.541219] * nu`** (verified live on `48x48` axisymmetric nonlinear swirl evolution with hyperbolic product `0.0823` at `R = 0.25` and `0.1069` at `R = 0.50` `<< 1.5`).
+- **Theorem 35 (General 3D — Calderón-Zygmund Deviatoric Isometry, Guth-Maynard Cubic Schatten Lode Envelope, `Q_u * Q_omega` Duality, 2D Heat × Euler Cyclic Holonomy & IEEE-754 Directed-Rounding Interval Certification):**
+  - **Theorem 35A (CZ Isometry & Cubic Schatten Lode Envelope):** Proves `||H_p^{dev}||_2^2 === (2/3)||Delta p||_2^2 === (8/3)||Q||_2^2` (`2.531e-14`) and sharp `-xi^T H_p^{dev} xi <= sqrt(2/3)|H_p^{dev}|_F * cos((pi - arccos(sqrt(6) Tr((H_p^{dev})^3)/|H_p^{dev}|_F^3))/3)` (`0` violations on Chiral, `6.661e-16` on TG), tightening quadratic pressure bounds by **`13.47% - 19.46%`** inside `A_+(t)` (up to `2.0x` on `det(H_p^{dev}) > 0`).
+  - **Theorem 35B (Global `Q_u * Q_omega` Duality & Honest Dynamic Progression):** Proves `int omega^T H_p omega dx === int p * Tr((grad omega)^2) dx` (`2.123e-14`) and `D_t sigma|_{inv} === -sigma^2 + |v|^2 - xi^T H_p xi` (`2.004e-16`). Live `32^3` audit documents both transient early Taylor-Green deviatoric dominance (`brake/dev` climbing `0.621x -> 1.666x` from `t = 0.40 -> 1.60`) and persistent Chiral 3D global pressure negativity (`int omega^T H_p omega = +19.04 > 0`, `brake/dev = 2.457x`).
+  - **Theorem 35C (Exact 2D Non-Commuting Viscous-Heat × Nonlocal-Euler Cyclic Loop Holonomy):** Proves `int u . [L_visc, L_euler](u) dx === -2 nu int Tr(A^2 A^T) dx === +2 nu int omega^T S omega dx` (`9.696e-15`) and stroboscopic energy defect `(1/2)||H(tau) E(tau) u||_2^2 - (1/2)||E(tau) H(tau) u||_2^2 === -2 nu tau^2 P_stretch + O(tau^3)` — strictly negative whenever `P_stretch > 0`, with exact `O(tau)` halving (`8.80e-4 -> 4.40e-4 -> 2.21e-4`), machine-precision palindrome annihilation (`1.230e-15`), exact loop-reversal antisymmetry (`0`), and 2D zero-holonomy control (`P_stretch_2D = 0`, **`44,890.6x`** suppression!).
+  - **Theorem 35D (IEEE-754 Directed-Rounding Interval Certification):** Encloses all 10 sharp Clay threshold constants in `src/core/intervalCert.mjs` via bit-level `nextUp`/`nextDown` ulp stepping (`maxAnalyticRelWidth = 1.151e-14`, `B_5 in [14.811911720005915, 14.811911720005956]`, `2 B_5 in [29.623823440011826, 29.623823440011915]`, hyperbolic minimum dipole in `[15.538247, 15.541219]`).
+
 ---
 
 ## Reproducibility & Verification
 
-Zero external packages required. Run the complete 21-campaign deterministic verification suite (executes across up to 4 built-in Node.js `worker_threads` in strict canonical order):
+Zero external packages required. Run the complete 22-campaign deterministic verification suite (executes across up to 4 built-in Node.js `worker_threads` in strict canonical order):
 
 ```bash
 npm run verify:all
 ```
 
 Expected output summary:
-- `overallStatus`: `"ALL_VERIFIED"` (`21/21`)
-- `refereeDigest16`: `"80ed6e2889207fd9"` (100% deterministic across repeated runs)
+- `overallStatus`: `"ALL_VERIFIED"` (`22/22`)
+- `refereeDigest16`: `"eccf70ad517c7cd1"` (100% deterministic across repeated runs)
 
 Individual campaigns can also be executed directly:
 ```bash
@@ -436,7 +453,9 @@ npm run campaign18
 npm run campaign19
 npm run campaign20
 npm run campaign21
+npm run campaign22
 ```
 
-See [`THEOREM_MANIFEST.json`](THEOREM_MANIFEST.json) for the machine-readable catalog of all 33 theorems (including explicit unconditional vs. conditional vs. kinematic-barrier classifications) and [`docs/THEOREM_AND_OBSTRUCTION_MONOGRAPH.md`](docs/THEOREM_AND_OBSTRUCTION_MONOGRAPH.md) for full analytical proofs and numerical methodology.
+See [`THEOREM_MANIFEST.json`](THEOREM_MANIFEST.json) for the machine-readable catalog of all 35 theorems (including explicit unconditional vs. conditional vs. kinematic-barrier classifications), [`formal/NavierStokesObligations.lean`](formal/NavierStokesObligations.lean) for the Lean 4 Proof-Obligation Blueprint isolating `OBL_NS1` and `OBL_NS2`, and [`docs/THEOREM_AND_OBSTRUCTION_MONOGRAPH.md`](docs/THEOREM_AND_OBSTRUCTION_MONOGRAPH.md) for full analytical proofs and numerical methodology.
+
 

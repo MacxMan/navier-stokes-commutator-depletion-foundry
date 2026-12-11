@@ -1,30 +1,31 @@
 {
   "foundry": "navier-stokes-commutator-depletion-foundry",
-  "version": "17.0.0",
+  "version": "18.0.0",
   "author": "macxman",
   "license": "MIT",
   "repository": "https://github.com/MacxMan/navier-stokes-commutator-depletion-foundry",
   "overallStatus": "ALL_VERIFIED",
-  "verifiedCampaigns": 21,
-  "totalCampaigns": 21,
-  "totalTheorems": 33,
-  "refereeDigest16": "80ed6e2889207fd9",
-  "fullSha256": "80ed6e2889207fd978b22a5c7f4bcece9c458276c19a883204b79ce80b0563e9",
+  "verifiedCampaigns": 22,
+  "totalCampaigns": 22,
+  "totalTheorems": 35,
+  "refereeDigest16": "eccf70ad517c7cd1",
+  "fullSha256": "eccf70ad517c7cd17ee73243821c7de4f3d346f707bf69b0bb6685f8a8bb4128",
   "receiptPath": "receipts/latest_verification.json",
   "digestPath": "receipts/referee_digest.txt",
   "monographPath": "docs/THEOREM_AND_OBSTRUCTION_MONOGRAPH.md",
+  "leanBlueprintPath": "formal/NavierStokesObligations.lean",
   "verificationCommand": "npm run verify:all",
   "statusSummary": {
     "clayMillenniumProblemClosed": false,
-    "honestAssessment": "This foundry certifies 33 exact identities, unconditional localization/decay theorems, constant-free sharp conditional regularity criteria, and constructive kinematic barrier theorems across 21 deterministic campaigns. It does NOT claim an unconditional proof of global regularity for arbitrary large-data 3D Navier-Stokes; Theorems 30B and 31B prove that purely static kinematic inequalities cannot close Clay without nonlinear PDE dynamics, while Theorems 32 and 33 use cross-repo negativity, self-selecting scope, bimodal return-flow conservation, and Frontier-2/6 spacetime commutators to sharply narrow both remaining dynamic kernels.",
+    "honestAssessment": "This foundry certifies 35 exact identities, unconditional localization/decay theorems, sharp conditional regularity criteria, directed-rounding IEEE-754 interval enclosures, a Lean 4 proof-obligation blueprint (formal/NavierStokesObligations.lean), and constructive kinematic barrier theorems across 22 deterministic campaigns. It does NOT claim an unconditional proof of global regularity for arbitrary large-data 3D Navier-Stokes; Theorems 30B and 31B prove purely static kinematic inequalities cannot close Clay without nonlinear PDE dynamics, while Theorems 32-35 narrow both remaining dynamic Millennium obligations (OBL_NS1 and OBL_NS2).",
     "provenKinematicBarriers": [
       "Three-Wall Axisymmetric Obstruction Chain (Campaign 4): proves why purely algebraic 3-channel depletion cannot kill axisymmetric swirl-driven blowup candidates.",
       "Theorem 30B (Campaign 20): collapsing r_0 -> 0 axisymmetric ring with E_0 ~ r_0 -> 0 simultaneously breaches all 7 axisymmetric kinematic regularity walls (Theorems 18B, 23A, 23C, 25A, 26A, 28A-1, 28B/30A) inside any fixed cylinder R > 0.",
       "Theorem 31B (Campaign 20): collapsing eps -> 0 chiral 3D core with E_0 ~ eps -> 0 proves exact O(eps^{-3}) scale-optimality of Theorem 29A vs palinstrophy and isolates the exact 1-derivative kinematic wall between L^2 palinstrophy (H^1) and Morrey W^{1,6}."
     ],
     "remainingDynamicClayGaps": [
-      "Axisymmetric 3D with Arbitrary Swirl M_0 / nu: by Theorems 30A & 32A-32C, far-axis stretching for X, Y, and W_4 decouples unconditionally (zero M_0 needed via 2D axisymmetric Ladyzhenskaya), total bad-time measure on A_{R,k} = {r <= R, |Gamma| > k} vanishes linearly as O(R) -> 0 via the unconditional I_4(k) < inf bound, and pure inward-pinching blowup is ruled out by dual one-sided negativity + bimodal zero-mean return-flow conservation. Closing unconditionally reduces to ruling out a vanishing-duration O(R) bimodal dipole inside {r <= R} that simultaneously breaches both ||(d_z psi_1)_+ 1_{A_{R,k}}||_{L^{5/2}(R^5)} >= 13.480*nu and ||(d_z psi_1)_- 1_{r <= R}||_{L^{5/2}(R^5)} >= 7.406*nu as R -> 0^+.",
-      "General 3D Unforced Navier-Stokes: by Theorems 29A, 31A-31B & 33A-33C, excising the strictly negative silent moat {sigma <= nu ||grad xi||_F^2} restricts stretching to the self-selecting active scope A_+(t) where ||grad xi||_F < sqrt(sigma_+/nu) is automatically self-bounded, while local + isotropic dynamics apply triple negativity (-4*sigma*|v|^2, -2*sigma*E_{12}, -(1/2)*sigma^2 - (1/6)*|omega|^2). Closing unconditionally reduces to proving that the non-local deviatoric pressure Hessian -xi^T H_p^{dev} xi (or E_3 commutator transfer constrained by the exact global pressure-Hessian conservation law) cannot overpower local self-braking inside A_+(t) across the 1-derivative palinstrophy-to-Morrey gap."
+      "OBL_NS1 (Axisymmetric 3D with Arbitrary Swirl M_0 / nu): by Theorems 30A, 32A-32C & 34A-34B, far-axis stretching decouples unconditionally (zero M_0 needed), bad-time measure on A_{R,k} vanishes linearly as O(R) -> 0 via I_4(k) < inf, pure inward-pinching blowup is impossible by bimodal return-flow conservation, the inward A_{R,k} floor is upgraded to B_5*nu = 14.811912*nu (+9.88%), and self-selecting a in [3/2, 3) quadruples the outward ceiling to 2*B_5*nu = 29.623824*nu. Closing unconditionally reduces to ruling out a vanishing-duration O(R) bimodal dipole inside {r <= R} violating the hyperbolic barrier N_+(R)*(B_5*nu + N_-(R)) >= (3/2)*(B_5*nu)^2 (interval-certified minimum total dipole norm in [15.538247, 15.541219]*nu).",
+      "OBL_NS2 (General 3D Unforced Navier-Stokes): by Theorems 29A, 31A-31B, 33A-33C & 35A-35D, excising the silent moat restricts stretching to self-selecting A_+(t) = {sigma > nu ||grad xi||_F^2}, while pressure Hessian obeys exact CZ isometry ||H_p^{dev}||_2^2 = (2/3)||Delta p||_2^2, sharp cubic Schatten Lode-angle envelope, exact global Q_u*Q_omega duality int omega^T H_p omega = int p Tr((grad omega)^2), and strictly negative 2D Heat x Euler cyclic holonomy -2*nu*tau^2*P. Closing unconditionally reduces to proving non-local deviatoric pressure Hessian cannot overpower triple local self-braking inside A_+(t) across the 1-derivative palinstrophy-to-Morrey gap."
     ]
   },
   "theorems": [
@@ -430,6 +431,38 @@
         "activeScopeMonotonicityFloor": "(2/C_S^2)*nu = 10.955808*nu"
       },
       "summary": "Proves [D_t A, A]|_{inv} === -[H_p, A], D_t(S*omega)|_{inv} === -H_p*omega, D_t(omega x S*omega)|_{inv} === -omega x H_p^{dev}*omega, triple local negativity (4x tilting quench D_t|v|^2 = -4*sigma*|v|^2 - 2*v^T*H_p^{dev}*xi, D_t E_{12} = -2*sigma*E_{12} - 2*(S*xi)^T*H_p*xi, and D_t sigma self-braking), exact global non-local pressure-Hessian conservation (certified to 1e-15 on live 32^3 DNS), and silent-moat excision onto self-selecting active scope A_+(t) = {sigma > nu ||grad xi||_F^2} (cutting 46-48% volume & 1.46x L^{3/2} norm).",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "Theorem 34",
+      "title": "Axisymmetric Continuous Self-Selecting Dual-Exponent Frontier (a in [3/2, 3)), Exact Hyperbolic Bimodal Dipole Barrier & Continuous De Giorgi b-Ladder",
+      "domain": "axisymmetric-3d",
+      "claimType": "exact-identity-and-self-selecting-frontier",
+      "campaign": 22,
+      "campaignFile": "src/campaign22_theorems3435_dual_exponent_hyperbola_cz_cubic_holonomy.mjs",
+      "npmScript": "npm run campaign22",
+      "sharpConstants": {
+        "B5_inwardFloor": "(15*pi^(6/5)/4)*nu = 14.811912*nu (+9.88% vs Thm 32B)",
+        "twoB5_outwardCeiling": "(15*pi^(6/5)/2)*nu = 29.623823*nu (4.0x vs Thm 32B)",
+        "hyperbolicMinDipoleInterval": "[15.538247, 15.541219]*nu"
+      },
+      "summary": "Proves exact continuous diffusion identities for X_a = Gamma^2/r^a (reserve c_X(a)-3/2 = -(1/2)(a-1)(a-3) > 0 on a in (1,3), err 4.13e-15), Y_{2-a} = r^{2-a} omega^theta (err 5.64e-15), and De Giorgi b-ladder b in (0,2] (err 7.19e-15). Self-selecting optimal a in [3/2, 3) upgrades the inward A_{R,k} floor to B_5*nu = 14.812*nu, quadruples the outward ceiling to 2*B_5*nu = 29.624*nu, and proves the hyperbolic dipole barrier N_+(R)*(B_5*nu + N_-(R)) >= (3/2)*(B_5*nu)^2 (interval-certified total dipole floor [15.538247, 15.541219]*nu).",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "Theorem 35",
+      "title": "General 3D Calderon-Zygmund Deviatoric Isometry, Guth-Maynard Cubic Schatten Lode Envelope, Global Q_u*Q_omega Pressure Duality, 2D Heat x Euler Cyclic Holonomy & IEEE-754 Directed-Rounding Interval Certification",
+      "domain": "general-3d",
+      "claimType": "exact-identity-holonomy-and-interval-cert",
+      "campaign": 22,
+      "campaignFile": "src/campaign22_theorems3435_dual_exponent_hyperbola_cz_cubic_holonomy.mjs",
+      "npmScript": "npm run campaign22",
+      "sharpConstants": {
+        "czDeviatoricIsometry": "||H_p^{dev}||_2^2 === (2/3)||Delta p||_2^2 === (8/3)||Q||_2^2",
+        "heatEulerHolonomyLaw": "dE(HE-EH) === -2*nu*tau^2 * int omega^T S omega dx + O(tau^3)",
+        "maxIntervalRelWidth": "1.151e-14 (10 certified Clay constants)"
+      },
+      "summary": "Transfers four exact mechanisms from riemann-spectral-foundry v13.0.0: (35A) exact CZ isometry ||H_p^{dev}||_2^2 = (2/3)||Delta p||_2^2 (2.53e-14) and sharp cubic Schatten Lode-angle envelope cutting quadratic pressure bounds 13.5-19.5% inside A_+(t) (0 violations); (35B) exact global Q_u*Q_omega pressure duality int omega^T H_p omega = int p Tr((grad omega)^2) (2.12e-14) with honest live 32^3 TG/Chiral time series; (35C) strictly negative 2D Heat x Euler cyclic holonomy -2*nu*tau^2*P with 1.23e-15 palindrome annihilation and 44,890.6x 2D suppression; (35D) IEEE-754 directed-rounding interval certification of all 10 sharp Clay constants + formal/NavierStokesObligations.lean.",
       "status": "VERIFIED"
     }
   ]

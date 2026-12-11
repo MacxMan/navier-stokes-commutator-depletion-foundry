@@ -1,9 +1,9 @@
 /**
  * Master Deterministic Referee Verification Runner
- * Executes all 21 campaigns across a bounded built-in worker_threads pool
- * (assembling results in strict canonical order 1..21 so the canonical SHA-256
+ * Executes all 22 campaigns across a bounded built-in worker_threads pool
+ * (assembling results in strict canonical order 1..22 so the canonical SHA-256
  * referee digest is 100% bit-for-bit identical to serial execution), certifies
- * 21/21 ALL_VERIFIED, and writes receipts/latest_verification.json &
+ * 22/22 ALL_VERIFIED, and writes receipts/latest_verification.json &
  * receipts/referee_digest.txt.
  *
  * Author: macxman
@@ -37,7 +37,8 @@ const CAMPAIGN_SPECS = [
   { file: "../src/campaign18_theorems2627_coupled_lambda0_lyapunov_and_subquadratic_peak_morrey.mjs", exportName: "runCampaign18" },
   { file: "../src/campaign19_theorems2829_broad_front_antisymmetry_degiorgi_and_nullsheet_morrey.mjs", exportName: "runCampaign19" },
   { file: "../src/campaign20_theorems3031_endgame_far_axis_decoupling_cf_bridge_and_barriers.mjs", exportName: "runCampaign20" },
-  { file: "../src/campaign21_theorems3233_negativity_self_selecting_scope_and_spacetime_commutator.mjs", exportName: "runCampaign21" }
+  { file: "../src/campaign21_theorems3233_negativity_self_selecting_scope_and_spacetime_commutator.mjs", exportName: "runCampaign21" },
+  { file: "../src/campaign22_theorems3435_dual_exponent_hyperbola_cz_cubic_holonomy.mjs", exportName: "runCampaign22" }
 ];
 
 if (!isMainThread) {
@@ -84,7 +85,7 @@ if (!isMainThread) {
   // Canonical deterministic payload (no wall-clock timestamps or elapsedMs)
   const canonicalPayload = {
     foundry: "navier-stokes-commutator-depletion-foundry",
-    version: "17.0.0",
+    version: "18.0.0",
     author: "macxman",
     overallStatus,
     verifiedCount,

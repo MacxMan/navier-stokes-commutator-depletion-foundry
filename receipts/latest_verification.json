@@ -1,10 +1,10 @@
 {
   "foundry": "navier-stokes-commutator-depletion-foundry",
-  "version": "17.0.0",
+  "version": "18.0.0",
   "author": "macxman",
   "overallStatus": "ALL_VERIFIED",
-  "verifiedCount": 21,
-  "totalCampaigns": 21,
+  "verifiedCount": 22,
+  "totalCampaigns": 22,
   "campaigns": [
     {
       "campaign": "CAMPAIGN_1_EXACT_3CHANNEL_LAW",
@@ -2318,9 +2318,326 @@
         },
         "allHold": true
       }
+    },
+    {
+      "campaign": "campaign22_theorems3435_dual_exponent_hyperbola_cz_cubic_holonomy",
+      "status": "VERIFIED",
+      "theorem34": {
+        "theorem": "Theorem 34 (Axisymmetric 3D Self-Selecting Dual-Exponent Hyperbola & Continuous De Giorgi Ladder)",
+        "B5_exact_nu": 14.811912,
+        "inwardUpgradeOverThm32B_pct": 9.88,
+        "outwardCeiling_2B5_nu": 29.623823,
+        "outwardUpgradeFactorOverThm32B": 4,
+        "maxXDiffRelErr": 4.131e-15,
+        "maxYDiffRelErr": 5.642e-15,
+        "maxDeGiorgiRelErr": 7.19e-15,
+        "xDiffusionChecks": [
+          {
+            "a": 1,
+            "coeffR": 1.5,
+            "reserveAbove3Halves": 0,
+            "relErr": 1.071e-15
+          },
+          {
+            "a": 1.5,
+            "coeffR": 1.875,
+            "reserveAbove3Halves": 0.375,
+            "relErr": 2.661e-15
+          },
+          {
+            "a": 2,
+            "coeffR": 2,
+            "reserveAbove3Halves": 0.5,
+            "relErr": 4.131e-15
+          },
+          {
+            "a": 2.5,
+            "coeffR": 1.875,
+            "reserveAbove3Halves": 0.375,
+            "relErr": 1.014e-15
+          },
+          {
+            "a": 3,
+            "coeffR": 1.5,
+            "reserveAbove3Halves": 0,
+            "relErr": 1.351e-16
+          },
+          {
+            "a": 3.5,
+            "coeffR": 0.875,
+            "reserveAbove3Halves": -0.625,
+            "relErr": 4.053e-15
+          }
+        ],
+        "yDiffusionChecks": [
+          {
+            "beta": -0.75,
+            "pairedA": 2.75,
+            "coeffR": 0.4375,
+            "outwardFloorNu": 25.9208,
+            "relErr": 3.577e-15
+          },
+          {
+            "beta": -0.5,
+            "pairedA": 2.5,
+            "coeffR": 0.75,
+            "outwardFloorNu": 22.2179,
+            "relErr": 2.805e-15
+          },
+          {
+            "beta": -0.25,
+            "pairedA": 2.25,
+            "coeffR": 0.9375,
+            "outwardFloorNu": 18.5149,
+            "relErr": 3.841e-15
+          },
+          {
+            "beta": 0,
+            "pairedA": 2,
+            "coeffR": 1,
+            "outwardFloorNu": 14.8119,
+            "relErr": 4.811e-15
+          },
+          {
+            "beta": 0.25,
+            "pairedA": 1.75,
+            "coeffR": 0.9375,
+            "outwardFloorNu": 11.1089,
+            "relErr": 5.276e-15
+          },
+          {
+            "beta": 0.5,
+            "pairedA": 1.5,
+            "coeffR": 0.75,
+            "outwardFloorNu": 7.406,
+            "relErr": 2.134e-15
+          },
+          {
+            "beta": 0.75,
+            "pairedA": 1.25,
+            "coeffR": 0.4375,
+            "outwardFloorNu": 3.703,
+            "relErr": 5.642e-15
+          }
+        ],
+        "deGiorgiChecks": [
+          {
+            "b": 0.5,
+            "coeffR": 0.75,
+            "relErr": 5.452e-15
+          },
+          {
+            "b": 1,
+            "coeffR": 1,
+            "relErr": 2.382e-15
+          },
+          {
+            "b": 1.5,
+            "coeffR": 0.75,
+            "relErr": 3.401e-15
+          },
+          {
+            "b": 2,
+            "coeffR": 0,
+            "relErr": 7.19e-15
+          }
+        ],
+        "frontierTable": [
+          {
+            "a": 1.5,
+            "beta": 0.5,
+            "reserve": 0.375,
+            "T_plus_nu": 14.8119,
+            "T_minus_nu": 7.406,
+            "hyperbolaProductCheck": 1.5,
+            "totalDipoleL52_nu": 15.8084
+          },
+          {
+            "a": 1.75,
+            "beta": 0.25,
+            "reserve": 0.4688,
+            "T_plus_nu": 12.6959,
+            "T_minus_nu": 11.1089,
+            "hyperbolaProductCheck": 1.5,
+            "totalDipoleL52_nu": 15.7576
+          },
+          {
+            "a": 2,
+            "beta": 0,
+            "reserve": 0.5,
+            "T_plus_nu": 11.1089,
+            "T_minus_nu": 14.8119,
+            "hyperbolaProductCheck": 1.5,
+            "totalDipoleL52_nu": 17.3601
+          },
+          {
+            "a": 2.25,
+            "beta": -0.25,
+            "reserve": 0.4688,
+            "T_plus_nu": 9.8746,
+            "T_minus_nu": 18.5149,
+            "hyperbolaProductCheck": 1.5,
+            "totalDipoleL52_nu": 19.9668
+          },
+          {
+            "a": 2.5,
+            "beta": -0.5,
+            "reserve": 0.375,
+            "T_plus_nu": 8.8871,
+            "T_minus_nu": 22.2179,
+            "hyperbolaProductCheck": 1.5,
+            "totalDipoleL52_nu": 23.0913
+          },
+          {
+            "a": 2.75,
+            "beta": -0.75,
+            "reserve": 0.2188,
+            "T_plus_nu": 8.0792,
+            "T_minus_nu": 25.9208,
+            "hyperbolaProductCheck": 1.5,
+            "totalDipoleL52_nu": 26.4743
+          },
+          {
+            "a": 2.95,
+            "beta": -0.95,
+            "reserve": 0.0487,
+            "T_plus_nu": 7.5315,
+            "T_minus_nu": 28.8832,
+            "hyperbolaProductCheck": 1.5,
+            "totalDipoleL52_nu": 29.2803
+          }
+        ],
+        "live48x48HyperbolicAudit": [
+          {
+            "Rcut": 0.25,
+            "N_plus_over_nu": 1.1225,
+            "N_minus_over_nu": 1.2754,
+            "hyperbolaProduct": 0.082311,
+            "strictlyBelowThreeHalves": true,
+            "selfSelectedValidAInterval": [
+              1.5,
+              3
+            ],
+            "normX2_L2": 0.009064,
+            "normY0_L2": 0.052248
+          },
+          {
+            "Rcut": 0.5,
+            "N_plus_over_nu": 1.4298,
+            "N_minus_over_nu": 1.595,
+            "hyperbolaProduct": 0.106927,
+            "strictlyBelowThreeHalves": true,
+            "selfSelectedValidAInterval": [
+              1.5,
+              3
+            ],
+            "normX2_L2": 0.013631,
+            "normY0_L2": 0.069977
+          }
+        ],
+        "passed": true
+      },
+      "theorem35": {
+        "theorem": "Theorem 35 (General 3D CZ Deviatoric Isometry, Cubic Schatten Envelope, Q_u*Q_omega Duality, 2D Heat x Euler Holonomy & Directed-Rounding Intervals)",
+        "tgEarly_t040": {
+          "enstrophy": 90.0372,
+          "czIsometryRelErr": 2.531e-14,
+          "quQomegaRelErr": 2.123e-14,
+          "trA2AT_RelErr": 3.397e-14,
+          "maxCubicEnvelopeViol": 6.661e-16,
+          "maxDtSigmaSplitErr": 2.004e-16,
+          "cubicTighteningPct": 15.84,
+          "intOmHpOm": -10.2103,
+          "P_stretch": 7.137676,
+          "brakeOverDevRatio_A": 0.621
+        },
+        "tgPeak_t160": {
+          "enstrophy": 92.7337,
+          "czIsometryRelErr": 7.96e-9,
+          "quQomegaRelErr": 7.546e-8,
+          "trA2AT_RelErr": 4.511e-14,
+          "maxCubicEnvelopeViol": 8.049e-16,
+          "maxDtSigmaSplitErr": 2.876e-16,
+          "cubicTighteningPct": 19.46,
+          "intOmHpOm": -6.4248,
+          "P_stretch": 24.648315,
+          "brakeOverDevRatio_A": 1.666
+        },
+        "chiralMid_t060": {
+          "enstrophy": 278.2089,
+          "czIsometryRelErr": 3.875e-11,
+          "quQomegaRelErr": 3.39e-9,
+          "trA2AT_RelErr": 9.696e-15,
+          "maxCubicEnvelopeViol": 0,
+          "maxDtSigmaSplitErr": 5.777e-16,
+          "cubicTighteningPct": 13.47,
+          "intOmHpOm": 19.0397,
+          "P_stretch": 93.801393,
+          "brakeOverDevRatio_A": 2.457
+        },
+        "holonomy2D_Heat_x_Euler": [
+          {
+            "tau": 0.002,
+            "dE_HE_minus_EH": -0.00001502144,
+            "pred_minus2NuTau2P": -0.00001500822,
+            "relErr": 0.0008803,
+            "reversalAntisymErr": 0,
+            "palindromeErr": 1.76e-15,
+            "strictlyNegative": true
+          },
+          {
+            "tau": 0.001,
+            "dE_HE_minus_EH": -0.000003753708,
+            "pred_minus2NuTau2P": -0.000003752056,
+            "relErr": 0.0004404,
+            "reversalAntisymErr": 0,
+            "palindromeErr": 1.604e-15,
+            "strictlyNegative": true
+          },
+          {
+            "tau": 0.0005,
+            "dE_HE_minus_EH": -9.382209e-7,
+            "pred_minus2NuTau2P": -9.380139e-7,
+            "relErr": 0.0002206,
+            "reversalAntisymErr": 0,
+            "palindromeErr": 1.23e-15,
+            "strictlyNegative": true
+          }
+        ],
+        "control2D_zeroHolonomy": {
+          "P_stretch_2D": 0,
+          "dE_2D_Otau3Residual": 3.346e-10,
+          "suppressionFactor3Dover2D": 44890.6
+        },
+        "intervalCertification": {
+          "allValidEnclosures": true,
+          "maxAnalyticRelWidth": 1.151e-14,
+          "B5_inwardFloor_iv": [
+            14.811911720005915,
+            14.811911720005956
+          ],
+          "twoB5_outwardCeiling_iv": [
+            29.623823440011826,
+            29.623823440011915
+          ],
+          "hyperbolicMinDipoleFloor_iv": [
+            15.538247,
+            15.541219
+          ],
+          "C_S_3D_iv": [
+            0.42726054286252557,
+            0.42726054286252785
+          ],
+          "enstrophyL32Floor_iv": [
+            10.955808179062599,
+            10.955808179062725
+          ]
+        },
+        "passed": true
+      }
     }
   ],
-  "refereeDigest16": "80ed6e2889207fd9",
-  "fullSha256": "80ed6e2889207fd978b22a5c7f4bcece9c458276c19a883204b79ce80b0563e9",
-  "elapsedMs": 161430
+  "refereeDigest16": "eccf70ad517c7cd1",
+  "fullSha256": "eccf70ad517c7cd17ee73243821c7de4f3d346f707bf69b0bb6685f8a8bb4128",
+  "elapsedMs": 170018
 }
